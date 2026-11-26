@@ -10,6 +10,7 @@ import greenCityImg6 from "../../assets/images/greenCityImg6.jpg";
 import greenCityMap from "../../assets/images/greenCityMap.png";
 import { useGreenCityStore } from "../../store/greenCity/greenCityStore";
 import { API_BASE_URL } from "../../config/env";
+import { getBrochureProjectData } from "./projectBrochureContent";
 import ProjectShowcaseTemplate from "./ProjectShowcaseTemplate";
 import GreenCityVideoGallery from "./GreenCityVideoGallery";
 import {
@@ -108,22 +109,17 @@ const GreenCity = () => {
     loadGreenCity();
   }, [loadGreenCity]);
 
-  const data = getLatestCityEntry(greenCity);
+  const data = getBrochureProjectData("greenCity", getLatestCityEntry(greenCity));
 
   const overviewParagraphs = [
-    data?.overviewParagraph1 ||
-      "নর্থ সাউথ গ্রুপ রিয়েল এস্টেট খাতের একটি শীর্ষস্থানীয় প্রতিষ্ঠান, যা ক্রেতাদের চাহিদা এবং দীর্ঘমেয়াদী মূল্যায়নের ভিত্তিতে আধুনিক আবাসিক প্রকল্প উপহার দিয়ে আসছে।",
-    data?.overviewParagraph2 ||
-      "২০২১ সালে যাত্রা শুরু করা 'নর্থ সাউথ গ্রিন সিটি' ঢাকা-সিলেট মহাসড়কের ভুলতা-গাউছিয়া সংলগ্ন ৬০০ একর জায়গা জুড়ে পরিকল্পিত একটি আধুনিক ও পরিবেশবান্ধব আবাসন প্রকল্প।",
+    data.overviewParagraph1,
+    data.overviewParagraph2,
   ].filter(Boolean);
 
   const specificationsParagraphs = [
-    data?.specificationsParagraph1 ||
-      "রাজউকের নিয়ম ও আধুনিক নগর পরিকল্পনা অনুসরণ করে ভবিষ্যতের উপযোগী একটি টেকসই ও স্বাস্থ্যকর আবাসন ব্যবস্থা।",
-    data?.specificationsParagraph2 ||
-      "প্রশস্ত অভ্যন্তরীণ সড়ক, সবুজ পার্ক, খেলার মাঠ এবং লেকের মনোরম পরিবেশ তৈরি করেছে একটি চমৎকার আবাসিক পরিবেশ।",
-    data?.specificationsParagraph3 ||
-      "শিক্ষা প্রতিষ্ঠান, স্বাস্থ্যসেবা, শপিং কমপ্লেক্স, কমিউনিটি সেন্টার এবং মসজিদ প্রকল্পের ভেতরেই দৈনন্দিন সব সুবিধা নিশ্চিত করে।",
+    data.specificationsParagraph1,
+    data.specificationsParagraph2,
+    data.specificationsParagraph3,
   ].filter(Boolean);
 
   const galleryImages = data?.galleryImages?.length
@@ -156,15 +152,9 @@ const GreenCity = () => {
       videoGallery={<GreenCityVideoGallery videos={data?.videoGallery} />}
       overviewParagraphs={overviewParagraphs}
       specificationsParagraphs={specificationsParagraphs}
-      plotIntroText={data?.plotIntroText || ""}
-      locationText={
-        data?.locationBenefitsText ||
-        "পূর্বাচল নর্থ সাউথ গ্রিন সিটি ভুলতা-গাউছিয়া এলাকায়, শীতলক্ষ্যা নদীর পূর্ব তীরে, আর্মি হাউজিং জলসিঁড়ি আবাসন প্রকল্প-২ এর ঠিক বিপরীতে অবস্থিত। হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর থেকে কুড়িল ফ্লাইওভার, কাঞ্চন ব্রিজ এবং পূর্বাচল ৩০০ ফুট লিংক রোড দিয়ে খুব দ্রুত ও সহজে এই প্রকল্পে পৌঁছানো যায়। আরেকটি গুরুত্বপূর্ণ যাতায়াত পথ হলো নতুন বাজার, মাদানী এভিনিউ (আমেরিকান দূতাবাসের বিপরীত দিক থেকে শুরু হয়ে গাজী ব্রিজ পার হয়ে ঢাকা-সিলেট হাইওয়ের সাথে সংযুক্ত)। এটি ঢাকা-সিলেট হাইওয়ের উত্তর পাশে অবস্থিত। এছাড়াও প্রকল্পটি আফতাবনগর, রামপুরা ও বনশ্রী রোড দিয়েও চমৎকারভাবে সংযুক্ত।"
-      }
-      rulesText={
-        data?.rulesRegulationText ||
-        "রাজউক ১৯৫২ সালের ইমারত নির্মাণ আইন ও প্রাসঙ্গিক নির্দেশিকা অনুসারে উন্নয়ন নিয়ন্ত্রণ করে থাকে, যা প্রকল্পটির সুশৃঙ্খল ও পরিকল্পিত নগরায়ন নিশ্চিত করে।"
-      }
+      plotIntroText={data.plotIntroText}
+      locationText={data.locationBenefitsText}
+      rulesText={data.rulesRegulationText}
       modalPreviewSrc={greenCityBrochure}
     />
   );

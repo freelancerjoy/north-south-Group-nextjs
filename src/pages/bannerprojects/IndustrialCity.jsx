@@ -11,6 +11,7 @@ import greenCityImg5 from "../../assets/images/greenCityImg5.jpg";
 import greenCityImg6 from "../../assets/images/greenCityImg6.jpg";
 import { useIndustrialCityStore } from "../../store/industrialCity/industrialCityStore";
 import { API_BASE_URL } from "../../config/env";
+import { getBrochureProjectData } from "./projectBrochureContent";
 import ProjectShowcaseTemplate from "./ProjectShowcaseTemplate";
 import GreenCityVideoGallery from "./GreenCityVideoGallery";
 import {
@@ -118,22 +119,17 @@ const IndustrialCity = () => {
     loadIndustrialCity();
   }, [loadIndustrialCity]);
 
-  const data = getLatestCityEntry(industrialCity);
+  const data = getBrochureProjectData("industrialCity", getLatestCityEntry(industrialCity));
 
   const overviewParagraphs = [
-    data?.overviewParagraph1 ||
-      "নর্থ সাউথ গ্রুপ দেশের অন্যতম শীর্ষস্থানীয় রিয়েল এস্টেট ও শিল্প অবকাঠামো উন্নয়নকারী প্রতিষ্ঠান, যা বাংলাদেশের আবাসন ও শিল্পায়নে ব্যাপক আস্থা অর্জন করেছে।",
-    data?.overviewParagraph2 ||
-      "ঢাকা-সিলেট মহাসড়কের পাশে ৬০০ একর জুড়ে বিস্তৃত 'নর্থ সাউথ ইন্ডাস্ট্রিয়াল সিটি' এ অঞ্চলের শিল্প ও বাণিজ্যের ক্রমবর্ধমান চাহিদা মেটাতে পরিকল্পিত একটি আধুনিক শিল্পাঞ্চল।",
+    data.overviewParagraph1,
+    data.overviewParagraph2,
   ].filter(Boolean);
 
   const specificationsParagraphs = [
-    data?.specificationsParagraph1 ||
-      "রাজউকের নিয়ম ও দক্ষ নগর পরিকল্পনার ভিত্তিতে পরিবেশবান্ধব ও সুশৃঙ্খল একটি ভবিষ্যৎ উপযোগী শিল্পাঞ্চল।",
-    data?.specificationsParagraph2 ||
-      "নাগরিক সুযোগ-সুবিধা, সবুজ পার্ক, খেলার মাঠ এবং লেকের মনোরম পরিবেশ কর্মকর্তা ও কর্মচারীদের জন্য একটি স্বাস্থ্যকর কাজের পরিবেশ তৈরি করে।",
-    data?.specificationsParagraph3 ||
-      "শিক্ষা প্রতিষ্ঠান, স্বাস্থ্যসেবা, শপিং কমপ্লেক্স, কমিউনিটি সেন্টার এবং মসজিদ শিল্পাঞ্চলের দৈনন্দিন চাহিদা মেটাতে বিশেষভাবে নির্ধারিত।",
+    data.specificationsParagraph1,
+    data.specificationsParagraph2,
+    data.specificationsParagraph3,
   ].filter(Boolean);
 
   const galleryImages = data?.galleryImages?.length
@@ -176,15 +172,9 @@ const IndustrialCity = () => {
       }
       overviewParagraphs={overviewParagraphs}
       specificationsParagraphs={specificationsParagraphs}
-      plotIntroText={data?.plotIntroText || ""}
-      locationText={
-        data?.locationBenefitsText ||
-        "পূর্বাচল ইন্ডাস্ট্রিয়াল সিটি শীতলক্ষ্যা নদীর পূর্ব তীরে, আর্মি হাউজিং জলসিঁড়ি আবাসন প্রকল্প-২ এর বিপরীতে অবস্থিত। পূর্বাচল লিংক রোড, কুড়িল ফ্লাইওভার এবং কাঞ্চন ব্রিজের মাধ্যমে খুব সহজেই এই প্রকল্পে যাতায়াত করা যায়।"
-      }
-      rulesText={
-        data?.rulesRegulationText ||
-        "রাজউক ১৯৫২ সালের ইমারত নির্মাণ আইন ও প্রাসঙ্গিক নির্দেশিকা অনুসারে উন্নয়ন নিয়ন্ত্রণ করে থাকে, যা প্রকল্পটির সুশৃঙ্খল ও পরিকল্পিত শিল্পায়ন নিশ্চিত করে।"
-      }
+      plotIntroText={data.plotIntroText}
+      locationText={data.locationBenefitsText}
+      rulesText={data.rulesRegulationText}
       modalPreviewSrc={industrialModalImg}
     />
   );

@@ -11,6 +11,7 @@ import greenCityImg5 from "../../assets/images/greenCityImg5.jpg";
 import greenCityImg6 from "../../assets/images/greenCityImg6.jpg";
 import { useSquareCityStore } from "../../store/squareCity/squareCityStore";
 import { API_BASE_URL } from "../../config/env";
+import { getBrochureProjectData } from "./projectBrochureContent";
 import ProjectShowcaseTemplate from "./ProjectShowcaseTemplate";
 import GreenCityVideoGallery from "./GreenCityVideoGallery";
 import {
@@ -109,22 +110,17 @@ const SquareCity = () => {
     loadSquareCity();
   }, [loadSquareCity]);
 
-  const data = getLatestCityEntry(squareCity);
+  const data = getBrochureProjectData("squareCity", getLatestCityEntry(squareCity));
 
   const overviewParagraphs = [
-    data?.overviewParagraph1 ||
-      "নর্থ সাউথ গ্রুপ রিয়েল এস্টেট খাতের একটি বিশ্বস্ত প্রতিষ্ঠান, যা গুণগত মান ও সময়মতো হস্তান্তরের নিশ্চয়তা দিয়ে গ্রাহকদের জন্য নান্দনিক আবাসন প্রকল্প উপহার দিয়ে আসছে।",
-    data?.overviewParagraph2 ||
-      "ঢাকা-সিলেট মহাসড়কের পাশে ৬০০ একর জুড়ে বিস্তৃত 'নর্থ সাউথ স্কয়ার সিটি' রাজউকের নীতিমালা এবং আধুনিক নগর পরিকল্পনার সাথে সামঞ্জস্য রেখে তৈরি একটি যুগান্তকারী প্রকল্প।",
+    data.overviewParagraph1,
+    data.overviewParagraph2,
   ].filter(Boolean);
 
   const specificationsParagraphs = [
-    data?.specificationsParagraph1 ||
-      "রাজউকের নিয়ম ও পরিবেশবান্ধব নগর পরিকল্পনার সমন্বয়ে তৈরি, যা বাসিন্দাদের জন্য একটি সুস্থ ও নিরাপদ আবাসন নিশ্চিত করে।",
-    data?.specificationsParagraph2 ||
-      "নাগরিক সুযোগ-সুবিধা, সবুজ পার্ক, খেলার মাঠ, কমিউনিটি সেন্টার এবং মনোরম লেক ভিউ একটি সমৃদ্ধ টাউনশিপ জীবনের পূর্ণতা দেয়।",
-    data?.specificationsParagraph3 ||
-      "শিক্ষা প্রতিষ্ঠান, আধুনিক স্বাস্থ্যসেবা, শপিং কমপ্লেক্স, কমিউনিটি সেন্টার এবং মসজিদ প্রকল্পের ভেতরেই দৈনন্দিন চাহিদা পূরণ করে।",
+    data.specificationsParagraph1,
+    data.specificationsParagraph2,
+    data.specificationsParagraph3,
   ].filter(Boolean);
 
   const galleryImages = data?.galleryImages?.length
@@ -167,15 +163,9 @@ const SquareCity = () => {
       }
       overviewParagraphs={overviewParagraphs}
       specificationsParagraphs={specificationsParagraphs}
-      plotIntroText={data?.plotIntroText || ""}
-      locationText={
-        data?.locationBenefitsText ||
-        "পূর্বাচল স্কয়ার সিটি ঢাকার সকল প্রধান রুট থেকে সহজে যাতায়াতযোগ্য। প্রকল্পটি পূর্বাচল লিংক রোডের সন্নিকটে অবস্থিত এবং কুড়িল ফ্লাইওভার ও কাঞ্চন ব্রিজের মাধ্যমে চমৎকার যোগাযোগ ব্যবস্থার সাথে যুক্ত।"
-      }
-      rulesText={
-        data?.rulesRegulationText ||
-        "রাজউক ১৯৫২ সালের ইমারত নির্মাণ আইন ও প্রাসঙ্গিক নির্দেশিকা অনুসারে উন্নয়ন নিয়ন্ত্রণ করে থাকে, যা প্রকল্পটির সুশৃঙ্খল ও পরিকল্পিত নগরায়ন নিশ্চিত করে।"
-      }
+      plotIntroText={data.plotIntroText}
+      locationText={data.locationBenefitsText}
+      rulesText={data.rulesRegulationText}
       modalPreviewSrc={squareCityModalImg}
     />
   );

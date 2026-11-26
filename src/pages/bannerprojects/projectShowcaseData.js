@@ -19,7 +19,6 @@ import {
   FaStore,
   FaTree,
   FaUniversity,
-  FaUtensils,
   FaVideo,
   FaWarehouse,
   FaWater,
@@ -46,10 +45,7 @@ export const industrialCityIconRegistry = {
 export const sharedSecurityItems = [
   { title: "সিসিটিভি নজরদারি", icon: FaCamera },
   { title: "কেন্দ্রীয় নিরাপত্তা ব্যবস্থাপনা", icon: FaShieldAlt },
-  { title: "সাইক্লিং লেন", icon: FaBicycle },
   { title: "সবুজ বৃক্ষরোপণ", icon: FaLeaf },
-  { title: "আধুনিক বর্জ্য ব্যবস্থাপনা", icon: FaRecycle },
-  { title: "ইউটিলিটি প্রস্তুত নেটওয়ার্ক", icon: FaPlug },
 ];
 
 export const sharedAmenities = [
@@ -59,12 +55,10 @@ export const sharedAmenities = [
   { title: "খেলার মাঠ", icon: FaBicycle },
   { title: "মসজিদ", icon: FaMosque },
   { title: "হাসপাতাল", icon: FaHospitalAlt },
-  { title: "কনভেনশন স্পেস", icon: FaBuilding },
+  { title: "কমিউনিটি সেন্টার", icon: FaBuilding },
   { title: "মার্কেট", icon: FaStore },
-  { title: "রেস্তোরাঁ", icon: FaUtensils },
   { title: "কাঁচা বাজার", icon: FaShoppingBasket },
   { title: "লেক", icon: FaWater },
-  { title: "কমিউনিটি জোন", icon: FaCity },
 ];
 
 export const greenCityShowcaseConfig = {
@@ -72,6 +66,7 @@ export const greenCityShowcaseConfig = {
   surfaceTone: "light",
   eyebrowTone: "green",
   plotCardVariant: "feature",
+  roadText: "মাস্টার প্ল্যানে ৬০, ৫০, ৪০ ও ২৫ ফুট প্রশস্ত সড়ক রয়েছে।",
   heroEyebrow: "আধুনিক জীবনের জন্য সবুজ আবাসন",
   heroTitle: "নর্থ সাউথ গ্রিন সিটি",
   locationEyebrow: "নর্থ সাউথ গ্রিন সিটির অবস্থান",
@@ -193,6 +188,7 @@ export const squareCityShowcaseConfig = {
   surfaceTone: "light",
   eyebrowTone: "green",
   plotCardVariant: "feature",
+  roadText: "মাস্টার প্ল্যানে ১২০, ১০০, ৮০ ও ৬০ ফুট প্রধান সড়ক, ৫০ ও ৪০ ফুট সংযোগ সড়ক এবং ২৫ ফুট আবাসিক সড়ক রয়েছে।",
   heroEyebrow: "আধুনিক উন্নয়নের স্মার্ট ঠিকানা",
   heroTitle: "নর্থ সাউথ স্কয়ার সিটি",
   locationEyebrow: "নর্থ সাউথ স্কয়ার সিটির অবস্থান",
@@ -216,7 +212,7 @@ export const squareCityShowcaseConfig = {
   bookingSubtitle:
     "সম্পূর্ণ তথ্যের জন্য প্রজেক্ট ব্রোশিওরটি ডাউনলোড করুন।",
   directionUrl:
-    "https://www.google.com/maps/search/?api=1&query=North+South+Square+City+Purbachal",
+    "https://www.google.com/maps/search/?api=1&query=North+South+Square+City+Sreenagar+Munshiganj",
   locationHighlights: [
     {
       title: "পূর্বাচল লিংক রোড",
@@ -314,6 +310,7 @@ export const industrialCityShowcaseConfig = {
   surfaceTone: "light",
   eyebrowTone: "green",
   plotCardVariant: "feature",
+  roadText: "ব্রোশিওরের প্রকল্প পরিচিতিতে ১০০, ৮০, ৬০, ৪০ ও ৩০ ফুট প্রশস্ত সড়কের উল্লেখ রয়েছে।",
   heroEyebrow: "শিল্পোন্নয়নের অগ্রযাত্রায় নিবেদিত",
   heroTitle: "নর্থ সাউথ ইন্ডাস্ট্রিয়াল সিটি",
   locationEyebrow: "নর্থ সাউথ ইন্ডাস্ট্রিয়াল সিটির অবস্থান",
@@ -326,10 +323,16 @@ export const industrialCityShowcaseConfig = {
   goalsTitle: "নর্থ সাউথ ইন্ডাস্ট্রিয়াল সিটির লক্ষ্য",
   mapEyebrow: "ভবিষ্যতের সম্ভাবনা",
   mapTitle: "ইন্ডাস্ট্রিয়াল সিটি লোকেশন ম্যাপ",
-  securityEyebrow: "সর্বোচ্চ সুরক্ষিত শিল্প জোন",
-  securityTitle: "শিল্প কারখানা ও উৎপাদন কেন্দ্রের জন্য নিরাপদ কর্মপরিবেশ",
+  securityEyebrow: "শিল্প এলাকার অবকাঠামো",
+  securityTitle: "পরিকল্পিত ইউটিলিটি ও জরুরি সেবা",
+  securityItems: [
+    { title: "পানি সরবরাহ", icon: FaWater },
+    { title: "বিদ্যুৎ ও গ্যাস", icon: FaPlug },
+    { title: "ড্রেনেজ ও পয়োনিষ্কাশন", icon: FaRecycle },
+    { title: "ফায়ার সার্ভিস ও পুলিশ ফাঁড়ি", icon: FaShieldAlt },
+  ],
   amenitiesEyebrow: "সকল সুযোগ-সুবিধার সমাহার",
-  amenitiesTitle: "শিল্প প্রবৃদ্ধির লক্ষ্যে পরিকল্পিত আধুনিক সহায়ক সুবিধাসমূহ",
+  amenitiesTitle: "নর্থ সাউথ সোসাইটির পরিকল্পিত নাগরিক সুবিধা",
   partnersEyebrow: "গর্বের সাথে জানাচ্ছি",
   partnersTitle: "আমাদের অঙ্গপ্রতিষ্ঠান",
   bookingEyebrow: "মাস্টার প্ল্যান ও ব্রোশিওর",
@@ -337,7 +340,7 @@ export const industrialCityShowcaseConfig = {
   bookingSubtitle:
     "সম্পূর্ণ তথ্যের জন্য প্রজেক্ট ব্রোশিওরটি ডাউনলোড করুন।",
   directionUrl:
-    "https://www.google.com/maps/search/?api=1&query=North+South+Industrial+City+Purbachal",
+    "https://www.google.com/maps/search/?api=1&query=North+South+Industrial+City+Kaliganj+Gazipur",
   locationHighlights: [
     {
       title: "শীতলক্ষ্যা নদীর তীর",

@@ -5,7 +5,6 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { toast } from "react-toastify";
 import {
-  IoCheckmarkCircle,
   IoCloseOutline,
   IoPlayOutline,
 } from "react-icons/io5";
@@ -14,7 +13,6 @@ import {
   FaRegImage,
   FaRoad,
   FaWater,
-  FaPlane,
   FaMapMarkerAlt,
   FaExternalLinkAlt,
   FaShieldAlt,
@@ -895,67 +893,26 @@ function ProjectShowcaseTemplate({
               </div>
             </div>
 
-            {/* 4 Structured Connectivity Route Cards Under Video */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="grid sm:grid-cols-2 gap-3"
-            >
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:border-[#0f7771]/50 hover:shadow-md hover:-translate-y-0.5">
-                <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-[#0f7771]/10 text-[#0f7771] flex items-center justify-center shrink-0">
-                    <FaPlane size={16} />
-                  </div>
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900" style={displayFont}>
-                    বিমানবন্দর ও ৩০০ ফিট সড়ক
-                  </h4>
-                </div>
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal" style={bodyFont}>
-                  হযরত শাহজালাল আন্তর্জাতিক বিমানবন্দর থেকে কুড়িল ফ্লাইওভার ও কাঞ্চন ব্রিজ হয়ে দ্রুততম সময়ে পৌঁছানো যায়।
-                </p>
-              </div>
+            <div data-aos="fade-up" data-aos-delay="100" className="grid sm:grid-cols-2 gap-3">
+              {config.locationHighlights?.map((item) => {
+                const Icon = item.icon;
 
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:border-[#0f7771]/50 hover:shadow-md hover:-translate-y-0.5">
-                <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-[#0f7771]/10 text-[#0f7771] flex items-center justify-center shrink-0">
-                    <FaRoad size={16} />
+                return (
+                  <div key={item.title} className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:border-[#0f7771]/50 hover:shadow-md hover:-translate-y-0.5">
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <div className="w-9 h-9 rounded-xl bg-[#0f7771]/10 text-[#0f7771] flex items-center justify-center shrink-0">
+                        <Icon size={16} />
+                      </div>
+                      <h4 className="text-base sm:text-lg font-bold text-slate-900" style={displayFont}>
+                        {item.title}
+                      </h4>
+                    </div>
+                    <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal" style={bodyFont}>
+                      {item.detail}
+                    </p>
                   </div>
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900" style={displayFont}>
-                    মাদানী এভিনিউ / আমেরিকান দূতাবাস
-                  </h4>
-                </div>
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal" style={bodyFont}>
-                  নতুন বাজার আমেরিকান দূতাবাসের বিপরীত থেকে মাদানী এভিনিউ, গাজী ব্রিজ হয়ে সরাসরি ঢাকা-সিলেট হাইওয়ের সাথে সংযুক্ত।
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:border-[#0f7771]/50 hover:shadow-md hover:-translate-y-0.5">
-                <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-[#0f7771]/10 text-[#0f7771] flex items-center justify-center shrink-0">
-                    <FaShieldAlt size={16} />
-                  </div>
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900" style={displayFont}>
-                    জলসিঁড়ি আবাসন-২ এর বিপরীতে
-                  </h4>
-                </div>
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal" style={bodyFont}>
-                  শীতলক্ষ্যা নদীর পূর্ব তীরে, সেনা আবাসন জলসিঁড়ি প্রকল্প-২ এর ঠিক বিপরীতে মনোরম প্রাকৃতিক পরিবেশে অবস্থিত।
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 sm:p-5 shadow-sm transition-all duration-300 hover:border-[#0f7771]/50 hover:shadow-md hover:-translate-y-0.5">
-                <div className="flex items-center gap-2.5 mb-2">
-                  <div className="w-9 h-9 rounded-xl bg-[#0f7771]/10 text-[#0f7771] flex items-center justify-center shrink-0">
-                    <FaWater size={16} />
-                  </div>
-                  <h4 className="text-base sm:text-lg font-bold text-slate-900" style={displayFont}>
-                    রামপুরা ও বনশ্রী সংযোগ
-                  </h4>
-                </div>
-                <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-normal" style={bodyFont}>
-                  আফতাবনগর, রামপুরা ও বনশ্রী এপ্রোচ রোড দিয়ে ঢাকা শহরের যেকোনো প্রান্ত থেকে সহজ ও সাবলীল যাতায়াত।
-                </p>
-              </div>
+                );
+              })}
             </div>
           </div>
 
@@ -983,22 +940,6 @@ function ProjectShowcaseTemplate({
             >
               {locationText}
             </p>}
-
-            {/* Strategic Advantage Highlight Badges */}
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#0f7771]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0f7771]" />
-                শীতলক্ষ্যা নদী সংলগ্ন
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#0f7771]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0f7771]" />
-                পূর্বাচল ৩০০ ফুট এক্সপ্রেসওয়ে সংযোগ
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/90 px-3.5 py-1 text-xs sm:text-sm font-semibold text-[#0f7771]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0f7771]" />
-                আর্মি হাউজিং-২ এর বিপরীতে
-              </span>
-            </div>
 
             {/* Actions */}
             <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -1067,12 +1008,14 @@ function ProjectShowcaseTemplate({
             >
               {config.featuresTitle || `${projectName}-এর বৈশিষ্ট্যসমূহ`}
             </h2>
-            <p
-              className={`mx-auto mt-6 max-w-4xl text-lg sm:text-xl lg:text-2xl leading-relaxed sm:leading-9 ${softTextClass}`}
-              style={bodyFont}
-            >
-              রাজউকের নিয়মনীতি ও পরিবেশবান্ধব নগর পরিকল্পনার সমন্বয়ে তৈরি এক অনন্য, সবুজ ও আধুনিক নাগরিক সুযোগ-সুবিধা সম্বলিত স্বয়ংসম্পূর্ণ টাউনশিপ।
-            </p>
+            {rulesText && (
+              <p
+                className={`mx-auto mt-6 max-w-4xl text-lg leading-relaxed sm:text-xl ${softTextClass}`}
+                style={bodyFont}
+              >
+                {rulesText}
+              </p>
+            )}
           </div>
 
           <div
@@ -1084,14 +1027,14 @@ function ProjectShowcaseTemplate({
             <div className="flex flex-col gap-8">
               {[
                 {
-                  title: "রাজউক অনুমোদন ও নীতিমালা",
+                  title: "প্রকল্পের পরিকল্পনা ও অবকাঠামো",
                   desc:
                     specificationsParagraphs[0] ||
                     "ইস্ট বেঙ্গল বিল্ডিং কনস্ট্রাকশন অ্যাক্ট ১৯৫২ এবং রাজউকের বিধিবিধান মেনে পরিকল্পিত ও সুশৃঙ্খল নগরায়ন।",
                   icon: FaShieldAlt,
                 },
                 {
-                  title: "মনোরম লেক ও সবুজায়ন",
+                  title: "উন্মুক্ত স্থান ও সবুজায়ন",
                   desc:
                     specificationsParagraphs[1] ||
                     "প্রাকৃতিক লেকভিউ, সুবিশাল উন্মুক্ত পার্ক, খেলার মাঠ এবং বৃক্ষশোভিত ওয়াকওয়ে সমৃদ্ধ মনোরম পরিবেশ।",
@@ -1099,7 +1042,7 @@ function ProjectShowcaseTemplate({
                 },
                 {
                   title: "অভ্যন্তরীণ সড়ক নেটওয়ার্ক",
-                  desc: "৪০ থেকে ১০০ ফুট প্রশস্ত পিচঢালা রাস্তা, ফুটপাথ, ভূগর্ভস্থ ইউটিলিটি সংযোগ এবং আধুনিক ড্রেনেজ ব্যবস্থা।",
+                  desc: config.roadText,
                   icon: FaRoad,
                 },
                 {
@@ -1378,97 +1321,57 @@ function ProjectShowcaseTemplate({
             </>
           )}
         </div>
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <div className="relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
-            {/* Header Content */}
-            <div className="max-w-xl lg:sticky lg:top-36 lg:pb-12">
-              <SectionEyebrow tone={eyebrowTone}>
-                {config.goalsEyebrow || "স্বপ্নের নিরাপদ ঠিকানা"}
-              </SectionEyebrow>
-              <h2
-                className={`mt-5 text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl ${headingClass}`}
-                style={displayFont}
-              >
-                {config.goalsTitle || `${projectName}-এর মূল লক্ষ্য ও ভিশন`}
-              </h2>
-              <p
-                className={`mt-6 text-lg sm:text-xl lg:text-2xl leading-relaxed sm:leading-9 ${softTextClass}`}
-                style={bodyFont}
-              >
-                আমাদের মূল লক্ষ্য হলো স্থায়িত্ব, সামাজিক কল্যাণ এবং সুপরিকল্পিত নগরায়ন। প্রকল্পের প্রতিটি দিক এমনভাবে সাজানো হয়েছে যা প্রকৃতির ভারসাম্য রক্ষা করে আধুনিক ও উন্নত জীবনযাত্রার নিশ্চয়তা দেয়।
-              </p>
-
-              <div className="mt-10 flex items-center gap-4">
-                <div
-                  className={`h-px flex-1 ${isLightPage ? "bg-emerald-200" : "bg-white/10"}`}
-                />
-                <span
-                  className={`text-xs font-bold uppercase tracking-widest ${isLightPage ? "text-[#0f7771]" : "text-[#f3b128]"}`}
-                >
-                  ভিশন ও মিশন
-                </span>
-              </div>
-            </div>
-
-            {/* Visual Goals Grid */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
+        <div className="relative mx-auto grid max-w-[88rem] items-center gap-9 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-12 lg:px-8 xl:gap-16">
+          <div className="min-w-0">
+            <p
+              className={`flex items-center gap-3 text-lg font-semibold ${isLightPage ? "text-[#0f6862]" : "text-[#f3b128]"}`}
+              style={bodyFont}
             >
-              {config.goals?.map((goal, idx) => {
-                const total = config.goals.length;
-                const isLastOdd = total % 2 !== 0 && idx === total - 1;
-                const isFirstOf3 = total === 3 && idx === 0;
-                const spanClass =
-                  isLastOdd || isFirstOf3
-                    ? "sm:col-span-2 sm:aspect-[24/10] lg:aspect-[24/9]"
-                    : "aspect-[4/3] sm:aspect-[4/5]";
-
-                const bgImage = goalsSlides[idx % goalsSlides.length];
-
-                return (
-                  <div
-                    key={idx}
-                    className={`group relative overflow-hidden rounded-[2rem] shadow-lg transition-all duration-500 hover:-translate-y-1.5 hover:shadow-2xl ${isLightPage ? "hover:shadow-[#0f7771]/20 border border-emerald-50" : "hover:shadow-[#f3b128]/10 border border-white/5"} ${spanClass}`}
-                  >
-                    {/* Background Image */}
-                    <img
-                      src={bgImage}
-                      alt={`Goal ${idx + 1}`}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                    />
-
-                    {/* Dark Gradients for Text Readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10 transition-opacity duration-300 group-hover:opacity-95" />
-
-                    {/* Number Badge */}
-                    <div className="absolute top-5 right-5 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 backdrop-blur-md border border-white/20">
-                      <span
-                        className={`text-sm font-bold ${isLightPage ? "text-emerald-400" : "text-[#f3b128]"}`}
-                      >
-                        {(idx + 1).toString().padStart(2, "0")}
-                      </span>
-                    </div>
-
-                    {/* Content */}
-                    <div className="absolute bottom-0 left-0 w-full p-6 sm:p-8">
-                      <div className="flex items-start gap-4">
-                        <div
-                          className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full shadow-md ${isLightPage ? "bg-[#0f7771] text-white" : "bg-[#f3b128] text-black"}`}
-                        >
-                          <IoCheckmarkCircle size={18} />
-                        </div>
-                        <p className="text-base sm:text-lg lg:text-xl font-bold leading-relaxed text-white drop-shadow-md">
-                          {goal}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+              <span aria-hidden="true" className="h-px w-7 shrink-0 bg-current" />
+              {config.goalsEyebrow || "স্বপ্নের নিরাপদ ঠিকানা"}
+            </p>
+            <h2
+              className={`mt-4 text-balance text-[2.375rem] font-semibold leading-[1.2] sm:text-5xl xl:text-[3.625rem] ${headingClass}`}
+              style={displayFont}
+            >
+              {config.goalsTitle || `${projectName}-এর মূল লক্ষ্য ও ভিশন`}
+            </h2>
+            <p
+              className={`mt-6 max-w-[28rem] text-pretty text-xl leading-[1.7] lg:text-2xl ${isLightPage ? "text-slate-700" : softTextClass}`}
+              style={bodyFont}
+            >
+              আমাদের মূল লক্ষ্য হলো স্থায়িত্ব, সামাজিক কল্যাণ এবং সুপরিকল্পিত নগরায়ন। প্রকল্পের প্রতিটি দিক এমনভাবে সাজানো হয়েছে যা প্রকৃতির ভারসাম্য রক্ষা করে আধুনিক ও উন্নত জীবনযাত্রার নিশ্চয়তা দেয়।
+            </p>
           </div>
+
+          {config.goals?.length > 0 && (
+            <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+              {config.goals.map((goal, index) => (
+                <figure
+                  key={index}
+                  className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border ${isLightPage ? "border-emerald-950/10 bg-white shadow-sm" : "border-white/10 bg-white/5"} ${config.goals.length === 3 && index === 0 ? "sm:row-span-2" : ""}`}
+                >
+                  <div className="relative aspect-[3/2] flex-1 overflow-hidden bg-black/5 sm:min-h-32">
+                    <img
+                      src={goalsSlides[index % goalsSlides.length]}
+                      alt=""
+                      width={600}
+                      height={400}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption
+                    className={`px-4 py-3 text-base font-semibold leading-relaxed sm:text-lg ${headingClass}`}
+                    style={bodyFont}
+                  >
+                    {goal}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
