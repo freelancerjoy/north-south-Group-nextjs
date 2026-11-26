@@ -1321,8 +1321,8 @@ function ProjectShowcaseTemplate({
             </>
           )}
         </div>
-        <div className="relative mx-auto grid max-w-[88rem] items-center gap-9 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-12 lg:px-8 xl:gap-16">
-          <div className="min-w-0">
+        <div className="relative mx-auto grid w-full max-w-[100rem] items-center gap-8 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-10 xl:gap-14 xl:px-10">
+          <div className="@container min-w-0">
             <p
               className={`flex items-center gap-3 text-lg font-semibold ${isLightPage ? "text-[#0f6862]" : "text-[#f3b128]"}`}
               style={bodyFont}
@@ -1331,13 +1331,13 @@ function ProjectShowcaseTemplate({
               {config.goalsEyebrow || "স্বপ্নের নিরাপদ ঠিকানা"}
             </p>
             <h2
-              className={`mt-4 text-balance text-[2.375rem] font-semibold leading-[1.2] sm:text-5xl xl:text-[3.625rem] ${headingClass}`}
+              className={`mt-4 font-semibold leading-[1.2] ${config.goalsTitleSingleLine && config.goalsTitle === `${projectName}র লক্ষ্য` ? "whitespace-nowrap text-[clamp(1rem,7.2cqw,3.5rem)]" : "text-balance text-[clamp(2rem,8.2cqw,3.5rem)]"} ${headingClass}`}
               style={displayFont}
             >
               {config.goalsTitle || `${projectName}-এর মূল লক্ষ্য ও ভিশন`}
             </h2>
             <p
-              className={`mt-6 max-w-[28rem] text-pretty text-xl leading-[1.7] lg:text-2xl ${isLightPage ? "text-slate-700" : softTextClass}`}
+              className={`mt-5 max-w-[31rem] text-justify text-lg leading-[1.6] [text-wrap:pretty] sm:text-xl xl:text-[1.375rem] ${isLightPage ? "text-slate-700" : softTextClass}`}
               style={bodyFont}
             >
               আমাদের মূল লক্ষ্য হলো স্থায়িত্ব, সামাজিক কল্যাণ এবং সুপরিকল্পিত নগরায়ন। প্রকল্পের প্রতিটি দিক এমনভাবে সাজানো হয়েছে যা প্রকৃতির ভারসাম্য রক্ষা করে আধুনিক ও উন্নত জীবনযাত্রার নিশ্চয়তা দেয়।
@@ -1345,13 +1345,13 @@ function ProjectShowcaseTemplate({
           </div>
 
           {config.goals?.length > 0 && (
-            <div className="grid min-w-0 gap-4 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] sm:gap-4">
               {config.goals.map((goal, index) => (
                 <figure
                   key={index}
                   className={`group flex min-w-0 flex-col overflow-hidden rounded-2xl border ${isLightPage ? "border-emerald-950/10 bg-white shadow-sm" : "border-white/10 bg-white/5"} ${config.goals.length === 3 && index === 0 ? "sm:row-span-2" : ""}`}
                 >
-                  <div className="relative aspect-[3/2] flex-1 overflow-hidden bg-black/5 sm:min-h-32">
+                  <div className="relative aspect-[3/2] flex-1 overflow-hidden bg-black/5 sm:aspect-[2/1] sm:min-h-32">
                     <img
                       src={goalsSlides[index % goalsSlides.length]}
                       alt=""

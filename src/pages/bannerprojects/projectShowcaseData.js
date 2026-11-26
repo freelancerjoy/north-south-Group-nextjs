@@ -77,6 +77,7 @@ export const greenCityShowcaseConfig = {
   plotsTitle: "উপলব্ধ প্লটসমূহ",
   goalsEyebrow: "একটি স্বপ্নের ঠিকানা",
   goalsTitle: "নর্থ সাউথ গ্রিন সিটির লক্ষ্য",
+  goalsTitleSingleLine: true,
   mapEyebrow: "ভবিষ্যতের সম্ভাবনা",
   mapTitle: "গ্রিন সিটি লোকেশন ম্যাপ",
   securityEyebrow: "সর্বোচ্চ সুরক্ষিত জোন",
