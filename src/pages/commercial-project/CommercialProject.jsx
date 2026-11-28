@@ -15,11 +15,8 @@ import { useCommercialProjectStore } from "../../store/commercialProject/commerc
 ----------------------------------------------------------- */
 
 const heroSliderImages = [
-  { url: "/images/commercial/glass-tower.jpg", caption: "Reflective Glass Tower", tag: "Glass Architecture" },
-  { url: "/images/commercial/business-towers.jpg", caption: "Corporate Glass Towers", tag: "Contemporary Commercial Design" },
-  { url: "/images/commercial/glass-highrise.jpg", caption: "Modern Glazed Elevation", tag: "Glass & Steel Facade" },
-  { url: "/images/commercial/blue-glass.jpg", caption: "Blue Glass Curtain Wall", tag: "Reflective Facade Detail" },
-  { url: "/images/commercial/reflective-facade.jpg", caption: "Sculpted Glass Facade", tag: "Architectural Rhythm" },
+  { url: "/images/commercial/business-center-day.webp", caption: "North South Business Center by Day", tag: "Day View" },
+  { url: "/images/commercial/business-center-night.webp", caption: "North South Business Center at Night", tag: "Night View" },
 ];
 
 const floorPlans = [
@@ -106,14 +103,17 @@ const CommercialProject = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const heroTitle = data?.heroTitle || "ZENITH";
-  const heroSubtitle = data?.heroSubtitle || "TOWER";
+  const savedHeroTitle = data?.heroTitle?.trim();
+  const savedHeroSubtitle = data?.heroSubtitle?.trim();
+  const usesLegacyHeroName =
+    /^zenith tower$/i.test([savedHeroTitle || "Zenith", savedHeroSubtitle || "Tower"].join(" "));
+  const heroTitle = usesLegacyHeroName ? "North South" : savedHeroTitle || "North South";
+  const heroSubtitle = usesLegacyHeroName ? "Business Center" : savedHeroSubtitle || "Business Center";
+  const isBusinessCenterTitle = /^north south business center$/i.test(`${heroTitle} ${heroSubtitle}`);
   const heroBadge = data?.heroBadge || "Grade A+ Commercial Landmark";
 
-  // Curated glass-building imagery for this page; project copy remains CMS-driven.
-  const overviewImg = heroSliderImages[0].url;
-  const architectureImg1 = heroSliderImages[4].url;
-  const architectureImg2 = heroSliderImages[1].url;
+  const [dayImage, nightImage] = heroSliderImages;
+  const floorImage = heroSliderImages[activeFloor % heroSliderImages.length];
   const galleryImages = heroSliderImages.map((image) => ({
     src: image.url,
     title: image.caption,
@@ -199,7 +199,7 @@ const CommercialProject = () => {
         {/* Minimal Bottom-Left Highlight */}
         <motion.div
           style={{ y: heroContentY }}
-          className="relative z-10 max-w-2xl px-6 md:px-14 pb-14 md:pb-16 flex flex-col items-start text-left"
+          className="relative z-10 flex w-full min-w-0 flex-col items-start px-6 pb-14 text-left md:px-14 md:pb-16"
         >
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-6 h-px bg-[#9EBC3A]" />
@@ -208,7 +208,7 @@ const CommercialProject = () => {
             </span>
           </div>
 
-          <h1 className="font-serif-luxury text-4xl sm:text-5xl md:text-7xl leading-tight text-[#F5F2EB] uppercase mb-2">
+          <h1 className={`font-serif-luxury mb-2 leading-tight text-[#F5F2EB] uppercase ${isBusinessCenterTitle ? "whitespace-nowrap text-[clamp(0.875rem,4.7vw,4.5rem)]" : "text-4xl sm:text-5xl md:text-7xl"}`}>
             {heroTitle}{" "}
             <span className="font-light italic ns-gold-text">
               {heroSubtitle}
@@ -302,29 +302,29 @@ const CommercialProject = () => {
               </span>
             </div>
             <h2 className="font-serif-luxury text-4xl md:text-6xl text-[#F5F2EB] leading-tight">
-              An Icon Crafted for <br />
+              North South <br />
               <span className="italic font-light ns-gold-text">
-                Global Industry Leaders
+                Business Center
               </span>
             </h2>
             <p className="text-[#B2C0B9] leading-relaxed font-light text-base md:text-lg">
-              Zenith Tower stands at the intersection of structural grace and high-yield efficiency. Designed with double-glazed acoustic curtain walls and dynamic air purification, creating an optimal setting for executive productivity.
+              North South Business Center pairs a glass facade with contrasting solid panels. An elevated terrace with greenery breaks up the tower’s profile, while a canopy defines the street-level entrance.
             </p>
             <div className="grid grid-cols-2 gap-6 pt-4 border-t border-[#1C4438]">
               <div>
                 <h4 className="font-tech text-sm uppercase tracking-wider text-[#F5F2EB]">
-                  Zero Column Spans
+                  Glass Facade
                 </h4>
                 <p className="text-xs text-[#B2C0B9] mt-1 font-light">
-                  Maximized open layout planning with 360° natural sunlight penetration.
+                  Broad bands of glass wrap around the building’s corners.
                 </p>
               </div>
               <div>
                 <h4 className="font-tech text-sm uppercase tracking-wider text-[#F5F2EB]">
-                  Thermal Control
+                  Elevated Terrace
                 </h4>
                 <p className="text-xs text-[#B2C0B9] mt-1 font-light">
-                  Energy-optimized low-E glass facade reducing UV heat load significantly.
+                  A planted terrace sits within an open section of the tower.
                 </p>
               </div>
             </div>
@@ -333,18 +333,18 @@ const CommercialProject = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-2xl overflow-hidden border border-[#1C4438] group">
               <img
-                src={overviewImg}
-                alt="Reflective glass commercial tower"
+                src={dayImage.url}
+                alt={dayImage.caption}
                 loading="lazy"
                 className="w-full h-[520px] object-cover transition duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E231C]/90 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 p-6 rounded-xl bg-[#15342B]/85 backdrop-blur-md border border-[#1C4438]">
                 <p className="font-tech text-xs uppercase tracking-widest text-[#9EBC3A]">
-                  Master Architecture
+                  Exterior View
                 </p>
                 <p className="font-serif-luxury text-2xl text-[#F5F2EB] mt-1">
-                  Triple-Glazed Panoramic Curtain Walls
+                  North South Business Center
                 </p>
               </div>
             </div>
@@ -429,8 +429,8 @@ const CommercialProject = () => {
           <div className="lg:col-span-7">
             <div className="relative rounded-2xl overflow-hidden border border-[#1C4438] bg-[#15342B] p-8 text-center">
               <img
-                src={heroSliderImages[activeFloor + 1].url}
-                alt="Glass building facade inspiration"
+                src={floorImage.url}
+                alt={floorImage.caption}
                 loading="lazy"
                 className="w-full h-[380px] object-cover rounded-lg"
               />
@@ -459,8 +459,8 @@ const CommercialProject = () => {
       <section className="grid lg:grid-cols-2 border-y border-[#1C4438]">
         <div className="relative h-[540px] overflow-hidden group">
           <img
-            src={architectureImg1}
-            alt="Reflective glass and steel facade detail"
+            src={nightImage.url}
+            alt={nightImage.caption}
             loading="lazy"
             className="w-full h-full object-cover transition duration-1000 group-hover:scale-105"
           />
@@ -479,8 +479,8 @@ const CommercialProject = () => {
 
         <div className="relative h-[540px] overflow-hidden group border-t lg:border-t-0 lg:border-l border-[#1C4438]">
           <img
-            src={architectureImg2}
-            alt="Commercial towers with glass exteriors"
+            src={dayImage.url}
+            alt={dayImage.caption}
             loading="lazy"
             className="w-full h-full object-cover transition duration-1000 group-hover:scale-105"
           />
