@@ -8,7 +8,7 @@ import FoundationLuxury from "./FoundationLuxury";
 import ConstructionLuxury from "./ConstructionLuxury";
 import MayalokResortLuxury from "./MayalokResortLuxury";
 import ConcernLuxuryPage from "./ConcernLuxuryPage";
-import { DUPLEX_HOME_SLUG, getDefaultConcern, hasDefaultConcern } from "./defaultConcernData";
+import { DUPLEX_HOME_SLUG, concernArtwork, getDefaultConcern, hasDefaultConcern } from "./defaultConcernData";
 import { useConcernStore } from "../../store/concern/concernStore";
 import { slugify } from "../../utils/entity";
 
@@ -81,6 +81,16 @@ const DynamicConcernPage = ({ slug }) => {
   if (resolved.key !== defaultSlug || resolved.isResolving) return <Spinner />;
   if (resolved.notFound || !resolved.data) return <NotFound />;
 
+  const prependArtwork = (src) => ({
+    ...resolved.data,
+    heroSliderImages: [src, ...(resolved.data.heroSliderImages || [])],
+  });
+
+  if (["northsouth-farms-ltd", DUPLEX_HOME_SLUG, "concept-details"].includes(defaultSlug)) {
+    const artworkSlug = defaultSlug === "concept-details" ? DUPLEX_HOME_SLUG : defaultSlug;
+    return <ConcernLuxuryPage {...prependArtwork(concernArtwork[artworkSlug])} />;
+  }
+
   if (defaultSlug === "titanic-bay-hotel-resort-ltd") {
     return <ConcernLuxuryPage {...resolved.data} {...titanicBayMedia} curatedMedia />;
   }
@@ -99,7 +109,7 @@ const DynamicConcernPage = ({ slug }) => {
   return (
     <div className="opacity-100 transition-opacity">
       {defaultSlug === "purbachal-nirapad-valley" || /nirapad.*valle/i.test(`${defaultSlug} ${resolved.data.title}`)
-        ? <NirapadValleyLuxury {...resolved.data} />
+        ? <NirapadValleyLuxury {...prependArtwork(concernArtwork["purbachal-nirapad-valley"])} />
         : defaultSlug === "northsouth-foundation" || /humanityaidfoundation|northsouth.*foundation/i.test(`${defaultSlug} ${resolved.data.title}`)
           ? <FoundationLuxury {...resolved.data} />
           : /mayalok.?resort/i.test(`${defaultSlug} ${resolved.data.title}`)

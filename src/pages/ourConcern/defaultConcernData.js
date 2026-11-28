@@ -1,6 +1,13 @@
 export const MAYALOK_RESORT_SLUG = "mayalok-resort";
 export const MAYALOK_RESORT_PATH = "/Mayalok Resort";
 
+export const concernArtwork = {
+  "northsouth-farms-ltd": "/images/concerns/north-south-farms.webp",
+  "purbachal-nirapad-valley": "/images/concerns/nirapad-valley.webp",
+  "northsouth-foundation": "/images/concerns/humanity-aid-foundation.webp",
+  "north-south-duplex-home": "/images/concerns/north-south-duplex-home.webp",
+};
+
 const defaults = {
   "mayalok-resort": {
     theme: "teal",

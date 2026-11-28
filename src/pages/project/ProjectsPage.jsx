@@ -18,9 +18,11 @@ import fallbackImage from "../../assets/images/bannerProjectImg2.jpg";
 import landImage from "../../assets/images/land1.jpg";
 import commercialImage from "../../assets/images/bannerProjectImg1.jpg";
 import duplexImage from "../../assets/images/duplex.jpg";
-import condominiumImage from "../../assets/images/realEstateImg3.jpg";
 import { isTitanicBay, projectImageKey, TITANIC_BAY_PATH, titanicBayMedia } from "./projectMedia";
-import { DUPLEX_HOME_PATH, DUPLEX_HOME_SLUG, MAYALOK_RESORT_PATH, MAYALOK_RESORT_SLUG, getDefaultConcern } from "../ourConcern/defaultConcernData";
+import { DUPLEX_HOME_PATH, DUPLEX_HOME_SLUG, MAYALOK_RESORT_PATH, MAYALOK_RESORT_SLUG, concernArtwork, getDefaultConcern } from "../ourConcern/defaultConcernData";
+
+const condominiumImage = concernArtwork["purbachal-nirapad-valley"];
+const businessCenterImage = "/images/commercial/business-center-day.webp";
 
 const fallbackProjects = [
   {
@@ -150,6 +152,9 @@ const getDirectorySlug = (item = {}, label = "") => {
 
 const getDirectoryImage = (label = "", item = {}, directoryConcernData) => {
   const slug = getDirectorySlug(item, label);
+  if (normalizeRouteKey(item.to || item.routePath) === "/commercial-project") {
+    return businessCenterImage;
+  }
   if (normalizeRouteKey(item.to || item.routePath) === "/squarecity" || /square\s*city/i.test(label)) {
     return squareCityImage;
   }
@@ -160,13 +165,12 @@ const getDirectoryImage = (label = "", item = {}, directoryConcernData) => {
     return greenCityImage;
   }
   if (slug === "purbachal-nirapad-valley" || /nirapad\s*valley/i.test(label)) {
-    return "https://res.cloudinary.com/dpsjkcaa/image/upload/v1795087032/491384683_642635775316584_1593527887014774131_n.jpg";
+    return condominiumImage;
   }
+  if (concernArtwork[slug]) return concernArtwork[slug];
   const defaultConcern = getDefaultConcern(slug);
   if (slug === "concept-details") {
-    const concern = { ...getDefaultConcern(DUPLEX_HOME_SLUG), ...directoryConcernData[DUPLEX_HOME_SLUG] };
-    return concern.heroSliderImages?.find(Boolean) || concern.heroImage ||
-      concern.services?.[0]?.image || concern.aboutImage || duplexImage;
+    return concernArtwork[DUPLEX_HOME_SLUG];
   }
   if (slug === MAYALOK_RESORT_SLUG) {
     const concern = { ...defaultConcern, ...directoryConcernData[MAYALOK_RESORT_SLUG] };
@@ -286,22 +290,23 @@ const buildDirectoryProjects = (items = [], directoryConcernData = {}) => {
     .filter(Boolean);
 };
 
-const featuredCategoryProjects = [
-  {
-    _id: "category-commercial-project",
-    title: "Commercial Project",
-    status: "Project Category",
-    image: ["https://images.unsplash.com/photo-1790511808041-9b80fe88efd8?auto=format&fit=crop&w=1100&h=1200&q=85"],
-    to: "/commercial-project",
-    description: {
-      generalFeature:
-        "Commercial development opportunities designed for practical business value and long-term growth.",
-    },
-    specs: {
-      address: "Bangladesh",
-      apartmentSize: "Commercial",
-    },
+const commercialCategoryProject = {
+  _id: "category-commercial-project",
+  title: "Commercial Project",
+  status: "Project Category",
+  image: [businessCenterImage],
+  to: "/commercial-project",
+  description: {
+    generalFeature:
+      "Commercial development opportunities designed for practical business value and long-term growth.",
   },
+  specs: {
+    address: "Bangladesh",
+    apartmentSize: "Commercial",
+  },
+};
+
+const featuredCategoryProjects = [
   {
     _id: "category-condominium-project",
     title: "Condominium Project",
@@ -475,7 +480,13 @@ export default function ProjectsPage() {
       !hasDuplexConcern || !["concept-details", DUPLEX_HOME_SLUG].includes(getDirectorySlug(project, project?.title))
     );
     return uniqueProjects(
-      [...projectCards, ...directoryProjects, ...featuredCategoryProjects]
+      [
+        ...projectCards.slice(0, 2),
+        commercialCategoryProject,
+        ...projectCards.slice(2),
+        ...directoryProjects,
+        ...featuredCategoryProjects,
+      ]
         .filter((project) => !isGenericProject(project))
     );
   }, [concernMenuItems, directoryConcernData, projects]);
