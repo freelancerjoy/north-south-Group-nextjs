@@ -72,6 +72,11 @@ const collection = [
     label: "Community outreach and support in action",
   },
   {
+    src: "/images/concerns/foundation-woman-with-goat.jpg",
+    category: "Outreach",
+    label: "A woman standing with a goat",
+  },
+  {
     src: BANGLADESH_EDUCATION_IMAGE,
     category: "Education",
     label: "Children and education in Bangladesh",
