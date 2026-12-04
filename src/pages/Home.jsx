@@ -9,22 +9,27 @@ import Gallery from "./Gallery";
 import Meeting from "./meeting/Meeting";
 import Partners from "./partners/Partners";
 import Project from "./project/Project";
+import { LOBBY_SHOWCASE_IMAGE } from "./project/projectHeroImages";
 import Testimonials from "./testimonials/Testimonials";
 
 import { useHomeSliderStore } from "../store/homeSlider/homeSliderStore";
 import { useHomeContentStore } from "../store/homeContent/homeContentStore";
 
-const businessCenterIntro = [
+const showcaseSlides = [
   {
     image: "/images/commercial/business-center-morning.webp",
     alt: "North South Business Center by day",
-    introMotion: true,
-    holdIntroFrame: true,
+    cameraMove: "morning",
   },
   {
     image: "/images/commercial/business-center-night.webp",
     alt: "North South Business Center at night",
-    introMotion: true,
+    cameraMove: "night",
+  },
+  {
+    image: LOBBY_SHOWCASE_IMAGE,
+    alt: "Lobby with illuminated marble walls and a chandelier",
+    cameraMove: "lobby",
   },
 ];
 
@@ -78,7 +83,7 @@ const Home = ({ previewContent }) => {
   return (
     <Box overflow="hidden">
       <div id="home-hero"><Banner
-        slides={[...businessCenterIntro, ...activeSlides]}
+        slides={[...showcaseSlides, ...activeSlides]}
         buttons={pageContent.heroButtons}
       /></div>
       <About content={pageContent.about} />

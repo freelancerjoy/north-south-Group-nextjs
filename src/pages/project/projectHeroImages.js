@@ -1,5 +1,8 @@
 import fallbackImage from "../../assets/images/bannerProjectImg2.jpg";
 
+export const LOBBY_SHOWCASE_IMAGE =
+  "https://images.unsplash.com/photo-1758193783649-13371d7fb8dd?auto=format&fit=crop&q=88&w=2600";
+
 export const LUXURY_SHOWCASE_SLIDES = [
   {
     title: "Signature Living",
@@ -42,8 +45,7 @@ export const LUXURY_SHOWCASE_SLIDES = [
     subtitle: "Lobby & Reception",
     caption:
       "A calm interior experience shaped by light, scale, elegant material choices, and a welcoming sense of arrival.",
-    image:
-      "https://images.unsplash.com/photo-1758193783649-13371d7fb8dd?auto=format&fit=crop&q=88&w=2600",
+    image: LOBBY_SHOWCASE_IMAGE,
     source: "interior",
   },
   {
