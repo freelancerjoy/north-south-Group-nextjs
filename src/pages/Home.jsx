@@ -14,6 +14,20 @@ import Testimonials from "./testimonials/Testimonials";
 import { useHomeSliderStore } from "../store/homeSlider/homeSliderStore";
 import { useHomeContentStore } from "../store/homeContent/homeContentStore";
 
+const businessCenterIntro = [
+  {
+    image: "/images/commercial/business-center-morning.webp",
+    alt: "North South Business Center by day",
+    introMotion: true,
+    holdIntroFrame: true,
+  },
+  {
+    image: "/images/commercial/business-center-night.webp",
+    alt: "North South Business Center at night",
+    introMotion: true,
+  },
+];
+
 const fallbackSlides = [
   {
     image: "/assets/Hotel.png",
@@ -64,7 +78,7 @@ const Home = ({ previewContent }) => {
   return (
     <Box overflow="hidden">
       <div id="home-hero"><Banner
-        slides={activeSlides}
+        slides={[...businessCenterIntro, ...activeSlides]}
         buttons={pageContent.heroButtons}
       /></div>
       <About content={pageContent.about} />

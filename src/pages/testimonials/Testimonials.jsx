@@ -1,8 +1,32 @@
+import { useEffect, useRef } from "react";
 import useReveal from "../../components/useReveal";
+import { imageSrc } from "../../components/OptimizedImage";
 import greenCityImg5 from "../../assets/images/greenCityImg5.jpg";
+import { defaultHomeContent } from "../home/defaultHomeContent";
 
 const Testimonials = ({ className = "", content }) => {
   const ref = useReveal();
+  const videoRef = useRef(null);
+  const videoUrl = content.videoUrl?.trim() || defaultHomeContent.investment.videoUrl;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.5) return;
+      observer.disconnect();
+      if (video.paused && video.currentTime === 0) {
+        video.muted = true;
+        video.play().catch(() => {
+          // The native controls remain available if autoplay is blocked.
+        });
+      }
+    }, { threshold: 0.5 });
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [videoUrl]);
 
   return (
     <section data-aos="fade-up" data-aos-duration="1000" className="bg-white py-10 lg:py-20">
@@ -21,10 +45,13 @@ const Testimonials = ({ className = "", content }) => {
         <div className="container mx-auto flex flex-col items-start justify-center gap-12 px-5 lg:flex-row lg:justify-between">
           <div className="w-full overflow-hidden rounded-lg shadow-xl lg:w-1/2">
             <video
-              src={content.videoUrl}
+              key={videoUrl}
+              ref={videoRef}
+              src={videoUrl}
               controls
+              playsInline
               preload="metadata"
-              poster={content.posterUrl || greenCityImg5}
+              poster={imageSrc(content.posterUrl || greenCityImg5)}
               className="h-60 w-full object-cover md:h-72 lg:h-80"
             />
           </div>

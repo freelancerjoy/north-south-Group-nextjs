@@ -9,6 +9,13 @@ import { entityId, projectDetailsPath } from "../../utils/entity";
 import { useProjectStore } from "../../store/project/projectStore";
 import { FaSpinner } from "react-icons/fa";
 
+const commercialProject = {
+  _id: "featured-commercial-project",
+  title: "North South Business Center",
+  image: ["/images/commercial/business-center-day.webp"],
+  to: "/commercial-project",
+};
+
 const Consortium = ({ className = "", content }) => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
@@ -31,6 +38,14 @@ const Consortium = ({ className = "", content }) => {
   }, [swiperInstance]);
 
   const ref = useReveal();
+  const existingProjects = (projects || []).filter(
+    (project) => project.to !== commercialProject.to,
+  );
+  const featuredProjects = [
+    ...existingProjects.slice(0, 3),
+    commercialProject,
+    ...existingProjects.slice(3),
+  ];
 if (isLoading) {
     return (
       <div className="flex justify-center items-center h-[400px]">
@@ -98,7 +113,7 @@ if (isLoading) {
             1024: { slidesPerView: 3.2 },
           }}
         >
-          {projects?.map((project) => {
+          {featuredProjects.map((project) => {
             const id = entityId(project);
 
             return (
@@ -112,7 +127,7 @@ if (isLoading) {
                   className="scale-100 brightness-70 transition duration-700 group-hover:scale-105"
                 />
                 <Link
-                    to={projectDetailsPath(project)}
+                    to={project.to || projectDetailsPath(project)}
                     state={{ project }}
                     className="absolute inset-0"
                   >
