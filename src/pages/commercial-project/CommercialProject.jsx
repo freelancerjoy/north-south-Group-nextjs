@@ -14,6 +14,29 @@ import { useCommercialProjectStore } from "../../store/commercialProject/commerc
    Sage Muted     : #B2C0B9 (Soft Cashmere Gray)
 ----------------------------------------------------------- */
 
+const officeSpaces = [
+  {
+    image: "office-7377671",
+    alt: "Executive office with North South Group wall signage and the homepage on a side screen",
+    screen: {
+      left: "0.42%", top: "25.4%", width: "40%", height: "23.4%",
+      transformOrigin: "left 77%",
+      transform: "perspective(51cqw) rotateY(45deg) scaleX(.855)",
+    },
+    label: "Executive Office",
+    title: "A Room with a View",
+    copy: "A wide window brings daylight to the desk. Two chairs across from it make room for a private conversation.",
+  },
+  {
+    image: "office-34823908",
+    alt: "North South Group meeting room with the homepage on the central display",
+    screen: { left: "33.4%", top: "34%", width: "34.9%", height: "23.2%" },
+    label: "Meeting Room",
+    title: "Around One Table",
+    copy: "Gather the team to review plans or share a presentation. Glass walls keep the room open to the light from the office beyond.",
+  },
+];
+
 const heroSliderImages = [
   { url: "/images/commercial/business-center-day.webp", caption: "North South Business Center by Day", tag: "Day View" },
   { url: "/images/commercial/business-center-night.webp", caption: "North South Business Center at Night", tag: "Night View" },
@@ -349,6 +372,51 @@ const CommercialProject = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="interiors" aria-label="Office interior concepts" className="max-w-7xl mx-auto px-6 pb-24">
+        <div className="flex items-center gap-5 mb-10">
+          <h2 className="text-xs uppercase tracking-[0.22em] text-[#C5A869]">Office Interior Concepts</h2>
+          <span className="h-px flex-1 bg-[#C5A869]/30" />
+        </div>
+        <div className="space-y-14 lg:space-y-24">
+          {officeSpaces.map((space, index) => (
+            <article key={space.image} className="grid items-center gap-6 md:grid-cols-12 md:gap-10 lg:gap-16">
+              <div className={`md:col-span-5 ${index % 2 ? "md:order-last" : ""}`}>
+                <p className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[#C5A869]">
+                  0{index + 1}
+                  <span className="w-9 h-px bg-[#C5A869]/70" />
+                  {space.label}
+                </p>
+                <h3 className="mt-4 font-serif-luxury text-4xl lg:text-5xl text-[#F5F2EB]">
+                  {space.title}
+                </h3>
+                <p className="mt-5 max-w-md leading-relaxed lg:text-lg text-[#B2C0B9]">
+                  {space.copy}
+                </p>
+              </div>
+              <div className="relative md:col-span-7 overflow-hidden rounded-2xl [container-type:inline-size]">
+                <img
+                  src={`/images/commercial/${space.image}.webp`}
+                  alt={space.alt}
+                  width={1280}
+                  height={960}
+                  loading="lazy"
+                  className="w-full h-auto"
+                />
+                {space.screen && (
+                  <img
+                    src="/images/commercial/home-screen.webp"
+                    alt=""
+                    loading="lazy"
+                    className="absolute max-w-none brightness-95"
+                    style={space.screen}
+                  />
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
