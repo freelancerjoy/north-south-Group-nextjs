@@ -375,6 +375,42 @@ const CommercialProject = () => {
         </div>
       </section>
 
+      <section id="rooftop" aria-labelledby="rooftop-title" className="mx-auto grid max-w-7xl gap-9 px-6 pb-24 md:grid-cols-2 md:gap-12 lg:gap-20">
+        <img
+          src="/images/commercial/rooftop-helipad.jpg"
+          alt="Aerial rendering of a helicopter on the rooftop helipad above a tree-lined terrace"
+          width={1600}
+          height={1600}
+          loading="lazy"
+          className="h-auto w-full border border-[#C5A869]/30 object-cover md:h-full"
+        />
+        <div className="flex flex-col justify-between gap-6 md:gap-4 md:py-2 lg:py-4">
+          <p className="flex items-center gap-4 text-xs uppercase tracking-[0.22em] text-[#C5A869]">
+            <span className="h-px w-12 bg-current" />
+            Rooftop Concept
+          </p>
+          <h2 id="rooftop-title" className="font-serif-luxury text-[clamp(2.5rem,12vw,4rem)] leading-[1.02] md:text-[clamp(2.75rem,6vw,5rem)]">
+            An Arrival
+            <em className="block font-normal text-[#C5A869]">Above the City</em>
+          </h2>
+          <p className="text-base leading-relaxed text-[#B2C0B9] lg:text-xl lg:leading-relaxed">
+            A raised helipad crowns the building. Just below, a row of trees
+            lines the open terrace, offering a quiet place to step outside
+            between meetings.
+          </p>
+          <div className="grid grid-cols-2 divide-x divide-[#C5A869]/35 border-y border-[#C5A869]/35 py-5 lg:py-7">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#C5A869] lg:text-xs">Upper level</p>
+              <p className="font-serif-luxury mt-2 text-xl lg:text-3xl">Raised Helipad</p>
+            </div>
+            <div className="pl-4 lg:pl-8">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#C5A869] lg:text-xs">Lower level</p>
+              <p className="font-serif-luxury mt-2 text-xl lg:text-3xl">Open Terrace</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="interiors" aria-label="Office interior concepts" className="max-w-7xl mx-auto px-6 pb-24">
         <div className="flex items-center gap-5 mb-10">
           <h2 className="text-xs uppercase tracking-[0.22em] text-[#C5A869]">Office Interior Concepts</h2>
