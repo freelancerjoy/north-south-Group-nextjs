@@ -50,7 +50,10 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: "/green-city", destination: "/greenCity", permanent: true }];
+    return [
+      { source: "/green-city", destination: "/greenCity", permanent: true },
+      { source: "/square-city", destination: "/squareCity", permanent: true },
+    ];
   },
   async rewrites() {
     return [

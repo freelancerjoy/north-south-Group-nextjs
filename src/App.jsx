@@ -171,6 +171,7 @@ function App({ scaling }) {
                 <Route path="/bannerProject" element={<BannerProject />} />
                 <Route path="/green-city" element={<Navigate replace to={`/greenCity${location.search}${location.hash}`} />} />
                 <Route path="/greenCity" element={<GreenCity />} />
+                <Route path="/square-city" element={<Navigate replace to={`/squareCity${location.search}${location.hash}`} />} />
                 <Route path="/squareCity" element={<SquareCity />} />
                 <Route path="/industrialCity" element={<IndustrialCity />} />
                 <Route path="/aboutUs" element={<AboutUs />} />
