@@ -3,4 +3,6 @@ node_modules
 *.log
 dist
 src/assets/videos
-public/videos
+public/videos/*
+!public/videos/duplex-orbit.mp4
+!public/videos/duplex-portrait.mp4
