@@ -49,6 +49,9 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [{ source: "/green-city", destination: "/greenCity", permanent: true }];
+  },
   async rewrites() {
     return [
       {

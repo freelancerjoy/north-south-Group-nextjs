@@ -11,10 +11,6 @@ export default function Document() {
           content="FuywbTv4q4kaMhYh6YFI4ZvtVyN2jUfnh7FMCYhacKY"
         />
         <meta
-          name="description"
-          content="North South Group is one of Bangladesh's premier real estate conglomerates, developing mega township projects including Green City, Square City, and Industrial City."
-        />
-        <meta
           name="keywords"
           content="North South Group, Real Estate Bangladesh, Green City, Square City, Industrial City, Purbachal plots, Commercial Project, Apartments Dhaka, Township Development, নর্থ সাউথ গ্রুপ, প্লট বিক্রয় ঢাকা"
         />

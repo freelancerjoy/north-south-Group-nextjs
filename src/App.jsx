@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import Spinner from "./components/Spinner";
 import "flowbite";
 import Footer from "./pages/Footer";
@@ -169,6 +169,7 @@ function App({ scaling }) {
                 <Route path="/commercial-project" element={<CommercialProject />} />
                 <Route path="/landWanted" element={<LandWanted />} />
                 <Route path="/bannerProject" element={<BannerProject />} />
+                <Route path="/green-city" element={<Navigate replace to={`/greenCity${location.search}${location.hash}`} />} />
                 <Route path="/greenCity" element={<GreenCity />} />
                 <Route path="/squareCity" element={<SquareCity />} />
                 <Route path="/industrialCity" element={<IndustrialCity />} />

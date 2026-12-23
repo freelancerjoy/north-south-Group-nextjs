@@ -12,10 +12,10 @@ export const defaultHomeContent = {
   },
   featured: { eyebrow: "Featured projects", titleLineOne: "Bespoke Enclaves with finesse", titleLineTwo: "in architecture and design", buttonLabel: "View Project" },
   investment: {
-    eyebrow: "Investment Insight", titleLineOne: "Why Should You Invest", titleLineTwo: "in North South Group?",
-    heading: "Invest with a trusted, diversified development group",
-    text: "North South Group presents planned real estate, land, industrial, and hospitality opportunities with a focus on strategic locations, disciplined development, and long-term value.",
-    author: "North South Group", authorRole: "Project & Investment Team", videoUrl: "/videos/projectVideo.mp4", posterUrl: "",
+    eyebrow: "Green City · Project Update", titleLineOne: "A quieter place", titleLineTwo: "to call home",
+    heading: "Can a peaceful neighbourhood still feel close to the city?",
+    text: "Join Aisha Khan on a visit to North South Green City. She explores why families want a safe, well-planned neighbourhood where they can enjoy quiet evenings and still have the conveniences of city life close by.",
+    author: "Aisha Khan", authorRole: "Presenter", videoUrl: "https://www.youtube.com/watch?v=pYZ_axuVdwc", posterUrl: "",
   },
   projectOverview: {
     title: "Our Projects Overview", backgroundUrl: "",
@@ -45,12 +45,25 @@ export const defaultHomeContent = {
   },
 };
 
+// Replace the old CMS placeholder while preserving editor-written content.
+function mergeInvestment(saved = {}) {
+  const defaults = defaultHomeContent.investment;
+  const videoUrl = saved?.videoUrl?.trim();
+  const placeholder = !videoUrl || videoUrl === "/videos/projectVideo.mp4";
+  if ((placeholder || videoUrl === defaults.videoUrl) &&
+      saved?.titleLineOne === "Why Should You Invest" &&
+      saved?.heading === "Invest with a trusted, diversified development group") {
+    return { ...defaults, posterUrl: saved.posterUrl || defaults.posterUrl };
+  }
+  return { ...defaults, ...saved, videoUrl: placeholder ? defaults.videoUrl : videoUrl };
+}
+
 export const mergeHomeContent = (saved = {}) => ({
   ...defaultHomeContent,
   ...saved,
   about: { ...defaultHomeContent.about, ...saved.about },
   featured: { ...defaultHomeContent.featured, ...saved.featured },
-  investment: { ...defaultHomeContent.investment, ...saved.investment },
+  investment: mergeInvestment(saved.investment),
   projectOverview: { ...defaultHomeContent.projectOverview, ...saved.projectOverview },
   gallery: { ...defaultHomeContent.gallery, ...saved.gallery },
   meeting: { ...defaultHomeContent.meeting, ...saved.meeting },

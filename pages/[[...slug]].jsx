@@ -1,16 +1,19 @@
 import dynamic from "next/dynamic";
 import Head from "next/head";
 import Script from "next/script";
+import { DEFAULT_SEO } from "../src/config/seoConfig";
 
 const ClientApp = dynamic(() => import("../src/ClientApp.jsx"), {
   ssr: false,
 });
 
-export default function CatchAllPage() {
+export default function CatchAllPage({ seo, canonical }) {
   return (
     <>
       <Head>
-        <title>North South Group | Leading Real Estate & Township Developer in Bangladesh</title>
+        <title>{seo?.title || DEFAULT_SEO.defaultTitle}</title>
+        <meta name="description" content={seo?.description || DEFAULT_SEO.defaultDescription} />
+        {canonical && <link rel="canonical" href={canonical} />}
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
           name="google-site-verification"

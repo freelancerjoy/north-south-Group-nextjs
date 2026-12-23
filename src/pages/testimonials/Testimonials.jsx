@@ -1,79 +1,86 @@
-import { useEffect, useRef } from "react";
-import useReveal from "../../components/useReveal";
+﻿import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiArrowUpRight, FiYoutube } from "react-icons/fi";
+import { getYouTubeEmbedUrl } from "../../components/VideoUtility";
 import { imageSrc } from "../../components/OptimizedImage";
 import greenCityImg5 from "../../assets/images/greenCityImg5.jpg";
-import { defaultHomeContent } from "../home/defaultHomeContent";
 
-const Testimonials = ({ className = "", content }) => {
-  const ref = useReveal();
-  const videoRef = useRef(null);
-  const videoUrl = content.videoUrl?.trim() || defaultHomeContent.investment.videoUrl;
+function InvestmentVideo({ url, poster }) {
+  const frame = useRef(null);
+  const video = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const id = getYouTubeEmbedUrl(url)?.match(/embed\/([\w-]{11})$/)?.[1];
+  const autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.intersectionRatio < 0.5) return;
-      observer.disconnect();
-      if (video.paused && video.currentTime === 0) {
-        video.muted = true;
-        video.play().catch(() => {
-          // The native controls remain available if autoplay is blocked.
-        });
+      const inView = entry.intersectionRatio >= 0.35;
+      setVisible(inView);
+      if (!video.current) return;
+      if (!inView) video.current.pause();
+      else if (autoplay) {
+        video.current.muted = true;
+        video.current.play().catch(() => {}); // Native controls remain available.
       }
-    }, { threshold: 0.5 });
-
-    observer.observe(video);
+    }, { threshold: [0, 0.35] });
+    observer.observe(frame.current);
     return () => observer.disconnect();
-  }, [videoUrl]);
+  }, [autoplay]);
 
   return (
-    <section data-aos="fade-up" data-aos-duration="1000" className="bg-white py-10 lg:py-20">
-      <div className="container mx-auto">
-        <div className="px-4 py-8">
-          <p className="p-2 text-base font-bold uppercase leading-relaxed tracking-widest text-gray-500">
-            {content.eyebrow}
-          </p>
-          <h2 ref={ref} className={`slide-title ${className} p-2 text-sm font-bold uppercase text-[#0f7771] md:text-2xl lg:text-4xl`}>
-            {content.titleLineOne}
-            <br />
-            {content.titleLineTwo}
-          </h2>
-        </div>
-
-        <div className="container mx-auto flex flex-col items-start justify-center gap-12 px-5 lg:flex-row lg:justify-between">
-          <div className="w-full overflow-hidden rounded-lg shadow-xl lg:w-1/2">
-            <video
-              key={videoUrl}
-              ref={videoRef}
-              src={videoUrl}
-              controls
-              playsInline
-              preload="metadata"
-              poster={imageSrc(content.posterUrl || greenCityImg5)}
-              className="h-60 w-full object-cover md:h-72 lg:h-80"
+    <div>
+      <div ref={frame} className="relative aspect-video overflow-hidden rounded-2xl bg-[#092c27] shadow-xl">
+        {id ? (
+          visible ? (
+            <iframe
+              className="absolute inset-0 h-full w-full border-0"
+              title="North South Group project video"
+              src={`https://www.youtube.com/embed/${id}?autoplay=${autoplay ? 1 : 0}&mute=1&playsinline=1&loop=1&playlist=${id}&rel=0`}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
             />
-          </div>
+          ) : <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        ) : (
+          <video ref={video} src={url} controls playsInline loop muted preload="metadata" poster={poster} className="h-full w-full object-contain" />
+        )}
+      </div>
+      {id && (
+        <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer"
+          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#17574d] hover:underline">
+          <FiYoutube size={19} /> Watch on YouTube <FiArrowUpRight />
+        </a>
+      )}
+    </div>
+  );
+}
 
-          <div className="lg:w-1/2">
-            <h2 className="text-md mb-6 font-bold text-black md:text-xl lg:text-2xl">
-              {content.heading}
-            </h2>
+export default function Testimonials({ content }) {
+  const videoUrl = content.videoUrl;
 
-            <p className="mb-4 text-black">
-              {content.text}
+  return (
+    <section className="bg-[#f3f8f6] px-5 py-12 sm:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
+        <div className="min-w-0 lg:order-last">
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0f7771]">
+            <span className="h-px w-10 bg-current" />{content.eyebrow}
+          </p>
+          <h2 className="text-balance font-serif text-[clamp(2rem,3.3vw,3.5rem)] leading-[1.12] text-[#103e36]">
+            {content.titleLineOne} {content.titleLineTwo}
+          </h2>
+          <h3 className="mt-6 text-lg font-semibold leading-snug text-[#163d35]">{content.heading}</h3>
+          <p className="mt-3 text-base leading-relaxed text-[#39554f]">{content.text}</p>
+          {(content.author || content.authorRole) && (
+            <p className="mt-4 text-sm text-[#46635b]">
+              <strong>{content.author}</strong>{content.author && content.authorRole && " · "}{content.authorRole}
             </p>
-
-            <div className="py-2">
-              <p className="text-md font-bold text-gray-900">{content.author}</p>
-              <p className="text-md text-gray-900">{content.authorRole}</p>
-            </div>
-          </div>
+          )}
+          <Link to="/greenCity" className="mt-6 inline-flex items-center gap-4 rounded-full bg-[#0b675f] px-6 py-3 text-sm font-semibold text-white hover:bg-[#10483e]">
+            Explore Green City <FiArrowUpRight size={18} />
+          </Link>
         </div>
+        <InvestmentVideo key={videoUrl} url={videoUrl} poster={imageSrc(content.posterUrl || greenCityImg5)} />
       </div>
     </section>
   );
-};
-
-export default Testimonials;
+}
