@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
+import { FiMinus, FiPlus, FiX } from "react-icons/fi";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion as Motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { useCommercialProjectStore } from "../../store/commercialProject/commercialProjectStore";
 
 /* ---------------------------------------------------------
@@ -23,17 +24,21 @@ const officeSpaces = [
       transformOrigin: "left 77%",
       transform: "perspective(51cqw) rotateY(45deg) scaleX(.855)",
     },
-    label: "Executive Office",
-    title: "A Room with a View",
-    copy: "A wide window brings daylight to the desk. Two chairs across from it make room for a private conversation.",
+    label: "Executive Meeting Suite",
+    title: "Private",
+    accent: "Consultations",
+    copy: "Meet Bangladeshi clients in a sunlit suite overlooking the city. Spread out floor plans on the glass table and explore where their team could work, welcome visitors and grow.",
+    topics: ["Client briefings", "Floor plan reviews"],
   },
   {
     image: "office-34823908",
     alt: "North South Group meeting room with the homepage on the central display",
     screen: { left: "33.4%", top: "34%", width: "34.9%", height: "23.2%" },
-    label: "Meeting Room",
-    title: "Around One Table",
-    copy: "Gather the team to review plans or share a presentation. Glass walls keep the room open to the light from the office beyond.",
+    label: "Conference Room",
+    title: "International",
+    accent: "Meetings",
+    copy: "Welcome international clients and visiting partners around the conference table. Use the large screen to walk guests through the building design, compare proposals and agree on next steps.",
+    topics: ["Presentations", "Partner discussions"],
   },
 ];
 
@@ -99,6 +104,80 @@ const luxuryAmenities = [
   },
 ];
 
+function GalleryViewer({ image, onClose }) {
+  const dialog = useRef(null);
+  const viewport = useRef(null);
+  const drag = useRef(null);
+  const [zoom, setZoom] = useState(100);
+
+  useEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  React.useLayoutEffect(() => {
+    const view = viewport.current;
+    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+    view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
+  }, [zoom]);
+
+  const changeZoom = (step) => setZoom(value => Math.max(100, Math.min(400, value + step)));
+  const control = "grid size-11 place-items-center rounded-full border border-white/30 bg-[#15342B] text-xl hover:border-[#C5A869] disabled:opacity-40";
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-label={image.title}
+      onCancel={onClose}
+      onKeyDown={event => {
+        if (event.ctrlKey || event.metaKey) return;
+        if (event.key === "+" || event.key === "=") changeZoom(50);
+        if (event.key === "-") changeZoom(-50);
+      }}
+      className="commercial-viewer m-0 h-dvh max-h-none w-full max-w-none bg-[#071610]/95 p-0 text-[#F5F2EB] backdrop:bg-black/60"
+    >
+      <div className="flex h-full flex-col gap-4 p-4 md:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="font-serif-luxury text-xl md:text-3xl">{image.title}</p>
+          <button type="button" onClick={onClose} className="flex min-h-11 items-center gap-2 rounded-full border border-[#C5A869] px-4 hover:bg-[#15342B]">
+            <FiX aria-hidden="true" size={22} /> Close
+          </button>
+        </div>
+        <div
+          ref={viewport}
+          className="min-h-0 flex-1 overflow-auto overscroll-contain"
+          onPointerDown={event => {
+            if (zoom === 100 || event.pointerType !== "mouse" || event.button !== 0) return;
+            const view = event.currentTarget;
+            view.setPointerCapture(event.pointerId);
+            drag.current = [event.clientX + view.scrollLeft, event.clientY + view.scrollTop];
+          }}
+          onPointerMove={event => {
+            if (!drag.current) return;
+            event.currentTarget.scrollLeft = drag.current[0] - event.clientX;
+            event.currentTarget.scrollTop = drag.current[1] - event.clientY;
+          }}
+          onLostPointerCapture={() => { drag.current = null; }}
+        >
+          <img
+            src={image.src}
+            alt={image.title}
+            draggable={false}
+            className="max-w-none select-none object-contain"
+            style={{ width: zoom + "%", height: zoom + "%", cursor: zoom > 100 ? "grab" : "default" }}
+          />
+        </div>
+        <div className="flex items-center justify-center gap-3">
+          <button type="button" className={control} aria-label="Zoom out" disabled={zoom === 100} onClick={() => changeZoom(-50)}><FiMinus /></button>
+          <button type="button" className="h-11 w-20 tabular-nums text-[#C5A869]" aria-label="Reset zoom" onClick={() => setZoom(100)}><span aria-live="polite">{zoom}%</span></button>
+          <button type="button" className={control} aria-label="Zoom in" disabled={zoom === 400} onClick={() => changeZoom(50)}><FiPlus /></button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 const CommercialProject = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -111,7 +190,7 @@ const CommercialProject = () => {
   });
   const heroContentY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
-  const { commercialProject: data, loadCommercialProject, isLoading } =
+  const { commercialProject: data, loadCommercialProject } =
     useCommercialProjectStore();
 
   useEffect(() => {
@@ -156,21 +235,8 @@ const CommercialProject = () => {
           { label: "Project Handover", value: "Q4 2028" },
         ];
 
-  if (isLoading) {
-    return (
-      <div className="bg-[#0E231C] min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-full border-2 border-[#9EBC3A]/20 border-t-[#9EBC3A] animate-spin" />
-          <p className="font-tech text-xs uppercase tracking-[0.3em] text-[#9EBC3A]">
-            Loading Project Dossier...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="bg-[#0E231C] text-[#F5F2EB] min-h-screen selection:bg-[#9EBC3A] selection:text-[#0E231C] font-sans antialiased">
+    <div className="isolate bg-[#0E231C] text-[#F5F2EB] min-h-screen selection:bg-[#9EBC3A] selection:text-[#0E231C] font-sans antialiased">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap');
         .font-serif-luxury { font-family: 'Cormorant Garamond', serif; }
@@ -180,7 +246,41 @@ const CommercialProject = () => {
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
+        .commercial-plan {
+          position: fixed;
+          inset: -80px -120px 0 0;
+          z-index: -1;
+          pointer-events: none;
+          background: url('/images/commercial/site-plan.svg') repeat;
+          opacity: .105;
+        }
+        html:has(.commercial-viewer[open]) { overflow: hidden; }
+        .commercial-orbs i {
+          position: absolute;
+          border-radius: 50%;
+          background: radial-gradient(circle at 32% 26%, #fffbe5, #d4b779 36%, #9ebc3a55 80%);
+          box-shadow: 0 0 14px #d4b77955;
+          opacity: .42;
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          .commercial-orbs i { animation: orb-float 12s ease-in-out infinite alternate; }
+          @keyframes orb-float { to { transform: translate(24px, -86px); } }
+          .commercial-plan { animation: plan-drift 24s ease-in-out infinite alternate; }
+          @keyframes plan-drift { to { transform: translate3d(-120px, 80px, 0); } }
+        }
       `}</style>
+      <div aria-hidden="true" className="commercial-plan" />
+      <div aria-hidden="true" className="commercial-orbs pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        {Array.from({ length: 18 }, (_, i) => (
+          <i key={i} style={{
+            left: (i * 37 + 3) % 100 + "%",
+            top: (i * 23 + 8) % 100 + "%",
+            width: 4 + i % 7, height: 4 + i % 7,
+            animationDelay: -i * 2.7 + "s",
+            animationDuration: 9 + i % 8 + "s",
+          }} />
+        ))}
+      </div>
 
       {/* 1. FAST SMOOTH SLIDER WITH CLEAR VIEW & BOTTOM-LEFT HIGHLIGHT */}
       <section
@@ -189,8 +289,8 @@ const CommercialProject = () => {
       >
         {/* Crystal Clear Image Container */}
         <div className="absolute inset-0 z-0">
-          <AnimatePresence mode="sync">
-            <motion.div
+          <AnimatePresence initial={false} mode="sync">
+            <Motion.div
               key={currentSlide}
               initial={{ opacity: 0, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -198,12 +298,16 @@ const CommercialProject = () => {
               transition={{ duration: 0.8, ease: "easeInOut" }}
               className="absolute inset-0"
             >
-              <img
-                src={heroSliderImages[currentSlide].url}
-                alt={heroSliderImages[currentSlide].caption}
-                className="w-full h-full object-cover object-center"
-              />
-            </motion.div>
+              <picture>
+                <source media="(max-width: 768px)" srcSet={heroSliderImages[currentSlide].url.replace(".webp", "-960.webp")} />
+                <img
+                  fetchPriority="high"
+                  src={heroSliderImages[currentSlide].url}
+                  alt={heroSliderImages[currentSlide].caption}
+                  className="w-full h-full object-cover object-center"
+                />
+              </picture>
+            </Motion.div>
           </AnimatePresence>
 
           {/* Targeted Vignette Only at Top and Bottom to Preserve Clear Architecture Center */}
@@ -220,7 +324,7 @@ const CommercialProject = () => {
         </div>
 
         {/* Minimal Bottom-Left Highlight */}
-        <motion.div
+        <Motion.div
           style={{ y: heroContentY }}
           className="relative z-10 flex w-full min-w-0 flex-col items-start px-6 pb-14 text-left md:px-14 md:pb-16"
         >
@@ -256,7 +360,7 @@ const CommercialProject = () => {
               Floorplans
             </a>
           </div>
-        </motion.div>
+        </Motion.div>
 
         {/* Bottom-Right Fast Slide Indicators */}
         <div className="absolute bottom-10 right-6 md:right-14 z-20 flex items-center gap-3 bg-[#0E231C]/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
@@ -418,21 +522,24 @@ const CommercialProject = () => {
         </div>
         <div className="space-y-14 lg:space-y-24">
           {officeSpaces.map((space, index) => (
-            <article key={space.image} className="grid items-center gap-6 md:grid-cols-12 md:gap-10 lg:gap-16">
-              <div className={`md:col-span-5 ${index % 2 ? "md:order-last" : ""}`}>
-                <p className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-[#C5A869]">
+            <article key={space.image} className="mx-auto grid max-w-2xl gap-6 lg:max-w-none lg:grid-cols-12 lg:gap-10 xl:gap-16">
+              <div className={`flex flex-col justify-between gap-5 lg:col-span-5 lg:gap-3 lg:py-2 xl:py-5 ${index % 2 ? "lg:order-last" : ""}`}>
+                <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-[#C5A869] sm:text-xs">
                   0{index + 1}
                   <span className="w-9 h-px bg-[#C5A869]/70" />
                   {space.label}
                 </p>
-                <h3 className="mt-4 font-serif-luxury text-4xl lg:text-5xl text-[#F5F2EB]">
-                  {space.title}
+                <h3 className="font-serif-luxury text-[clamp(2.4rem,11vw,3.5rem)] leading-[1.02] text-[#F5F2EB] lg:text-[min(5vw,4.25rem)]">
+                  {space.title} <em className="block font-normal text-[#C5A869]">{space.accent}</em>
                 </h3>
-                <p className="mt-5 max-w-md leading-relaxed lg:text-lg text-[#B2C0B9]">
+                <p className="text-base leading-relaxed text-[#C1CEC7] xl:text-lg xl:leading-relaxed">
                   {space.copy}
                 </p>
+                <ul className="grid grid-cols-2 items-center divide-x divide-[#C5A869]/35 border-y border-[#C5A869]/35 py-4 text-center font-serif-luxury text-lg leading-tight sm:text-xl xl:text-2xl">
+                  {space.topics.map(topic => <li key={topic} className="px-2 text-balance">{topic}</li>)}
+                </ul>
               </div>
-              <div className="relative md:col-span-7 overflow-hidden rounded-2xl [container-type:inline-size]">
+              <div className="relative order-first self-center overflow-hidden rounded-2xl [container-type:inline-size] lg:order-none lg:col-span-7">
                 <img
                   src={`/images/commercial/${space.image}.webp`}
                   alt={space.alt}
@@ -651,7 +758,8 @@ const CommercialProject = () => {
           <p className="text-sm text-[#B2C0B9] mb-8">Architectural inspiration photographs of glass-front commercial buildings.</p>
           <div className="grid md:grid-cols-3 gap-6">
             {galleryImages.map((img, idx) => (
-              <div
+              <button
+                type="button"
                 key={idx}
                 onClick={() => setSelectedImage(img)}
                 className={`relative rounded-xl overflow-hidden border border-[#1C4438] cursor-pointer group ${
@@ -661,43 +769,23 @@ const CommercialProject = () => {
                 }`}
               >
                 <img
+                  loading="lazy"
                   src={img.src}
                   alt={img.title}
                   className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-[#0E231C]/40 group-hover:bg-transparent transition-colors" />
-                <div className="absolute bottom-4 left-4">
-                  <p className="font-tech text-xs uppercase tracking-widest text-[#F5F2EB] drop-shadow-md">
+                <span className="absolute inset-0 bg-[#0E231C]/40 group-hover:bg-transparent transition-colors" />
+                <span className="absolute bottom-4 left-4 font-tech text-xs uppercase tracking-widest text-[#F5F2EB] drop-shadow-md">
                     {img.title}
-                  </p>
-                </div>
-              </div>
+                </span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
       {/* Lightbox */}
-      <AnimatePresence>
-        {selectedImage && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 bg-[#0E231C]/95 backdrop-blur-md flex items-center justify-center p-6"
-          >
-            <button className="absolute top-8 right-8 text-[#F5F2EB] font-tech text-sm tracking-widest uppercase hover:text-[#9EBC3A]">
-              Close [ESC]
-            </button>
-            <img
-              src={selectedImage.src}
-              alt="Enlarged view"
-              className="max-w-full max-h-[85vh] object-contain rounded-lg border border-[#1C4438]"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {selectedImage && <GalleryViewer image={selectedImage} onClose={() => setSelectedImage(null)} />}
 
       {/* 9. INQUIRY / PRIVATE APPOINTMENT CTA */}
       <section

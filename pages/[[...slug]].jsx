@@ -23,6 +23,16 @@ export default function CatchAllPage() {
             history.scrollRestoration = "manual";
           }
           window.scrollTo(0, 0);
+          if (["/commercial-project", "/commercial-project/"].includes(location.pathname)) {
+            const hero = document.createElement("link");
+            hero.rel = "preload";
+            hero.as = "image";
+            hero.fetchPriority = "high";
+            hero.href = matchMedia("(max-width: 768px)").matches
+              ? "/images/commercial/business-center-day-960.webp"
+              : "/images/commercial/business-center-day.webp";
+            document.head.appendChild(hero);
+          }
         `}
       </Script>
       <ClientApp />

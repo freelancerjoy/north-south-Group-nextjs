@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" fill="none">
+  <defs>
+    <pattern id="plots" width="360" height="270" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.375 1.333333 0.5 0 0)">
+      <g stroke="#cfdebf">
+        <rect x="18" y="18" width="324" height="234" rx="10"/>
+        <path d="M18 135H342M99 18V252M180 18V252M261 18V252"/>
+        <path stroke-dasharray="7 9" d="M0 1H360M1 0V270"/>
+        <path opacity=".6" d="M31 34H85V116H31ZM31 80H85M59 34V80M193 151H248V236H193ZM193 203H248M220 203V236"/>
+      </g>
+      <path stroke="#e8c380" stroke-width="2" d="M180 18H261V135H180Z"/>
+      <circle cx="221" cy="76" r="4" fill="#e8c380"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#plots)"/>
+</svg>
+
