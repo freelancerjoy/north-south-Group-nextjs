@@ -289,7 +289,7 @@ function Navbar() {
             : "bg-black/20 backdrop-blur-md"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center h-16 md:h-[72px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 xl:px-12 flex justify-between items-center h-16 md:h-[72px]">
 
           {/* =================================================
               LOGO
@@ -301,14 +301,14 @@ function Navbar() {
             <img
               src={logo}
               alt="Logo"
-              className="h-9 md:h-10 w-auto transition-all duration-500"
+              className="h-auto max-h-9 md:max-h-10 max-w-[53vw] sm:max-w-[230px] w-auto transition-all duration-500"
             />
           </Link>
 
           {/* =================================================
               DESKTOP NAVIGATION
           ================================================== */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-2 whitespace-nowrap">
 
             {/* Header links */}
             {headerLinks.map(({ label, to }) => (
@@ -573,7 +573,7 @@ function Navbar() {
             {/* Phone */}
             <a
               href="tel:+8801894801923"
-              className={`hidden md:flex items-center gap-2.5 text-[13px] font-medium transition-all duration-300 px-4 py-2 rounded-full ${
+              className={`hidden md:flex items-center whitespace-nowrap gap-2.5 text-[13px] font-medium transition-all duration-300 px-4 py-2 rounded-full ${
                 scrolled
                   ? "bg-green-50 text-green-700 hover:bg-green-100 border border-green-100"
                   : "bg-white/10 text-white hover:bg-white/20 border border-white/15"

@@ -259,7 +259,7 @@ const Footer = () => {
             >
               {footer.contactTitle || "Contact Us"}
             </h3>
-            <ul className="flex flex-col gap-5 text-sm text-gray-400">
+            <ul className="flex flex-col gap-5 text-sm text-gray-400 [overflow-wrap:anywhere]">
               <li className="flex items-start gap-3">
                 <FaMapMarkerAlt
                   className="mt-1 shrink-0"

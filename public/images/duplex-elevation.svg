@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="490" viewBox="0 0 760 490" fill="none" stroke="#0f7771" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="38" height="35" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V35" opacity=".38"/>
+    </pattern>
+    <g id="wing" stroke-width="2">
+      <path d="M380 379V108H244V140H135V252H154V379M244 140V252H380M125 252H380V265H125ZM124 140H244V128H124Z"/>
+      <path d="M156 252V162H223V252M190 162V252M265 252V132H359V252M296 132V252M328 132V252M136 202H380M136 209H380M172 209V252M256 209V252M341 209V252"/>
+      <path d="M173 379V285H268V379M173 305H268M205 305V379M236 305V379M289 379V280H362V379M304 379V292H347V379M338 333V350M280 379V386H371V379M271 386V393H380"/>
+      <path stroke-width="1" d="M143 220H376M143 230H376M143 240H376M373 110V379M149 347V396M244 101V61M135 118V61M112 74H380M129 80L141 68M238 80L250 68M374 80L386 68"/>
+    </g>
+  </defs>
+  <rect width="760" height="490" fill="url(#grid)" stroke="none"/>
+  <path stroke-dasharray="10 5 2 5" d="M380 28V462M38 108H722M38 252H722M38 379H722M135 32V455M625 32V455"/>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(760) scale(-1 1)"/>
+  <path d="M45 393H715M135 430H625M128 437L142 423M618 437L632 423M373 437L387 423M92 108V379M86 114L98 102M86 258L98 246M86 385L98 373" stroke-width="1.6"/>
+  <g fill="#0f7771"><circle cx="135" cy="430" r="3"/><circle cx="625" cy="430" r="3"/><circle cx="380" cy="430" r="3"/></g>
+</svg>

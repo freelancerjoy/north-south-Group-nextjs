@@ -282,7 +282,7 @@ function Gallery({ images, theme }) {
   );
 }
 
-export function ContactSection({ theme, title, description, buttonLabel, ctaTitle, ctaText }) {
+export function ContactSection({ theme, title, description, buttonLabel, ctaTitle, ctaText, compact = false }) {
   const { addContact, isLoading } = useContactStore();
   const { contactInfo, loadContactInfo } = useContactInfoStore();
   const [form, setForm] = useState({
@@ -350,12 +350,12 @@ export function ContactSection({ theme, title, description, buttonLabel, ctaTitl
             </p>
 
             <div className="mt-8 rounded-[1.8rem] border border-white/10 bg-white/5 p-6 backdrop-blur">
-              <h3 className="text-2xl font-semibold text-white" style={displayFont}>
-                {ctaTitle}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-white/65" style={bodyFont}>
-                {ctaText}
-              </p>
+              {!compact && (
+                <>
+                  <h3 className="text-2xl font-semibold text-white" style={displayFont}>{ctaTitle}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/65" style={bodyFont}>{ctaText}</p>
+                </>
+              )}
 
               <div className="mt-8 grid gap-4">
                 {infoCards.map((card) => (

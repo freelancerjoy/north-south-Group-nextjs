@@ -88,7 +88,18 @@ const DynamicConcernPage = ({ slug }) => {
 
   if (["northsouth-farms-ltd", DUPLEX_HOME_SLUG, "concept-details"].includes(defaultSlug)) {
     const artworkSlug = defaultSlug === "concept-details" ? DUPLEX_HOME_SLUG : defaultSlug;
-    return <ConcernLuxuryPage {...prependArtwork(concernArtwork[artworkSlug])} />;
+    const props = prependArtwork(concernArtwork[artworkSlug]);
+    if (defaultSlug !== DUPLEX_HOME_SLUG) return <ConcernLuxuryPage {...props} />;
+    return (
+      <ConcernLuxuryPage
+        {...props}
+        duplexBackdrop
+        heroSliderImages={[props.heroImage, "/images/duplex/homes.webp", ...(resolved.data.heroSliderImages || [])]}
+        aboutParagraphs={props.aboutParagraphs?.filter(text => !/^Admin can now/i.test(text)).slice(0, 2)}
+        statementEyebrow="North South Duplex Home"
+        statementTitle="A view of the neighbourhood"
+      />
+    );
   }
 
   if (defaultSlug === "titanic-bay-hotel-resort-ltd") {
