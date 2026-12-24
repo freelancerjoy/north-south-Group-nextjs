@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { FaHandPointer } from "react-icons/fa";
 import { FiArrowLeft, FiArrowRight, FiCamera, FiGrid, FiMaximize2, FiX } from "react-icons/fi";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -137,6 +138,7 @@ const Gallery = ({ homeContent }) => {
     });
   }, [homeContent?.albums, storedContent?.gallery?.albums]);
   const [activeAlbumId, setActiveAlbumId] = useState(defaultGalleryAlbums[0].id);
+  const albumHeading = useRef(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [homeSlideIndex, setHomeSlideIndex] = useState(0);
   const [uploadAlbumId, setUploadAlbumId] = useState("northsouth");
@@ -171,23 +173,37 @@ const Gallery = ({ homeContent }) => {
     return () => window.clearInterval(timer);
   }, [homeSlides.length, isGalleryPage]);
 
+  const [slide, setSlide] = useState(0);
+  const [previewAlbum, setPreviewAlbum] = useState(null);
+
+  useEffect(() => {
+    if (!isGalleryPage || selectedIndex !== null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setSlide((slide + 1) % albums.length), 4500);
+    return () => window.clearTimeout(timer);
+  }, [isGalleryPage, slide, albums.length, selectedIndex]);
+
   const activeAlbum = useMemo(
     () => albums.find((album) => album.id === activeAlbumId) || albums[0],
     [activeAlbumId, albums]
   );
 
   const selectedImage =
-    selectedIndex === null ? null : activeAlbum.images[selectedIndex];
+    selectedIndex === null ? null : previewAlbum.images[selectedIndex];
 
-  const openImage = (index) => setSelectedIndex(index);
-  const closeImage = () => setSelectedIndex(null);
+  const preview = useRef(null);
+  const openImage = (index, album = activeAlbum) => {
+    setPreviewAlbum(album);
+    setSelectedIndex(index);
+    preview.current.showModal();
+  };
+  const closeImage = () => preview.current.close();
   const showPrevious = () =>
     setSelectedIndex((current) =>
-      current === 0 ? activeAlbum.images.length - 1 : current - 1
+      current === 0 ? previewAlbum?.images.length - 1 : current - 1
     );
   const showNext = () =>
     setSelectedIndex((current) =>
-      current === activeAlbum.images.length - 1 ? 0 : current + 1
+      current === previewAlbum?.images.length - 1 ? 0 : current + 1
     );
   const selectedSavedAlbum = (storedContent?.gallery?.albums || []).find((album) => album.id === uploadAlbumId);
   const removeUploadedImage = async (image) => {
@@ -208,25 +224,51 @@ const Gallery = ({ homeContent }) => {
   const galleryContent = (
     <>
       {isGalleryPage && (
-        <section className="relative min-h-[72vh] overflow-hidden bg-gray-950 pt-28 text-white md:pt-32">
-        <img
-          src={activeAlbum.images[0].src}
-          alt={activeAlbum.title}
-          className="absolute inset-0 h-full w-full object-cover opacity-50"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-black/75 via-black/45 to-[#f6f5ef]" />
-        <div className="relative mx-auto flex min-h-[58vh] max-w-7xl flex-col justify-end px-4 pb-14 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <div className="mb-5 inline-flex items-center gap-2 border border-white/25 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] backdrop-blur-md">
-              <FiCamera />
-              North South Media
-            </div>
-            <h1 className="text-4xl font-black uppercase leading-tight md:text-6xl lg:text-7xl">
-              North South Gallery
+      <section aria-label="Gallery slideshow" className="relative overflow-hidden bg-teal-950 pt-20 text-white">
+        <div className="relative h-[clamp(250px,49svh,540px)] max-sm:h-[68vw]">
+          {albums.map((album, index) => {
+            const left = albums[(index + albums.length - 1) % albums.length];
+            const right = albums[(index + 1) % albums.length];
+            return (
+              <div key={album.id} aria-hidden={index !== slide} className={`absolute inset-0 flex gap-0.5 overflow-hidden motion-safe:transition-opacity motion-safe:duration-1000 ${slide === index ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+                {[left, album, right].map((source, position) => {
+                  const photoIndex = index % source.images.length;
+                  const center = position === 1;
+                  return (
+                    <button
+                      key={source.id}
+                      type="button"
+                      disabled={index !== slide}
+                      aria-label={`View ${source.title} photo ${photoIndex + 1}`}
+                      onClick={() => openImage(photoIndex, source)}
+                      className={`h-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white ${center ? "max-w-[76%] shrink-0" : "min-w-0 flex-1"}`}
+                    >
+                      <img
+                        src={source.images[photoIndex].src}
+                        alt={source.title}
+                        className={`h-full object-cover motion-safe:transition-transform motion-safe:duration-[1500ms] ${center ? "w-auto" : "w-full brightness-75 hover:brightness-100"} ${slide === index || center ? "scale-100" : position === 0 ? "scale-110 -translate-x-[4%]" : "scale-110 translate-x-[4%]"}`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent pt-16">
+            <style>{`@keyframes galleryLetter {
+              from { opacity: 0; transform: translateY(0.4em); }
+              to { opacity: 1; transform: translateY(0); }
+            }`}</style>
+            <h1 aria-label="North South Gallery" className="mx-auto max-w-7xl px-4 pb-4 text-base font-medium sm:px-6 sm:text-2xl lg:px-8 lg:pb-6">
+              {Array.from("North South Gallery", (letter, index) => (
+                <span
+                  key={index}
+                  aria-hidden="true"
+                  className="inline-block whitespace-pre motion-safe:animate-[galleryLetter_400ms_ease-out_both]"
+                  style={{ animationDelay: index * 75 + "ms" }}
+                >{letter}</span>
+              ))}
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-white/78 md:text-lg">
-              Corporate activities, press moments, and event memories from North South Group in one curated visual archive.
-            </p>
           </div>
         </div>
       </section>
@@ -489,8 +531,8 @@ const Gallery = ({ homeContent }) => {
       )}
 
       {isGalleryPage && (
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mb-10 grid gap-4 md:grid-cols-2">
+      <section className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
+        <div className="mb-5 grid gap-2 md:grid-cols-3 lg:gap-4">
           {albums.map((album) => {
             const AlbumButton = album.externalUrl ? "a" : "button";
             const albumButtonProps = album.externalUrl
@@ -500,6 +542,13 @@ const Gallery = ({ homeContent }) => {
                   onClick: () => {
                     setActiveAlbumId(album.id);
                     setSelectedIndex(null);
+                    requestAnimationFrame(() => {
+                      albumHeading.current?.focus({ preventScroll: true });
+                      albumHeading.current?.scrollIntoView({
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+                        block: "start",
+                      });
+                    });
                   },
                 };
 
@@ -507,33 +556,27 @@ const Gallery = ({ homeContent }) => {
             <AlbumButton
               key={album.id}
               {...albumButtonProps}
-              className={`group overflow-hidden border bg-white text-left shadow-sm transition-all duration-300 ${
+              className={`group cursor-pointer overflow-hidden rounded-xl border bg-white text-left shadow-sm transition-all duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 ${
                 activeAlbumId === album.id
                   ? "border-green-700 shadow-xl shadow-green-900/10"
                   : "border-gray-200 hover:border-green-400 hover:shadow-lg"
               }`}
             >
-              <div className="grid grid-cols-[116px_1fr] gap-4 p-3 sm:grid-cols-[150px_1fr]">
-                <img
-                  src={album.images[0].src}
-                  alt={album.title}
-                  className="h-32 w-full object-cover sm:h-36"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="flex min-w-0 flex-col justify-center pr-2">
-                  <p className="text-xs font-bold uppercase tracking-[0.24em] text-green-700">
-                    {album.label}
-                  </p>
-                  <h2 className="mt-2 text-xl font-black uppercase text-gray-950">
+              <div className="flex items-center gap-3 p-2">
+                <img src={album.images[0].src} alt="" className="size-16 shrink-0 rounded-lg object-cover lg:size-20" />
+                <div className="min-w-0 flex-1 pr-1">
+                  <h2 className="text-sm font-semibold leading-tight text-gray-950 lg:text-base">
                     {album.title}
                   </h2>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-600">
-                    {album.description}
-                  </p>
-                  <div className="mt-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gray-500">
-                    <FiGrid />
-                    {album.images.length} Photos
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold">
+                    <span className="inline-flex items-center gap-1 uppercase tracking-wide text-gray-600">
+                      <FiGrid aria-hidden="true" />
+                      {album.images.length} Photos
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-2 py-1.5 text-white transition-colors group-hover:bg-teal-900 group-focus-visible:bg-teal-900">
+                      View Album
+                      <FaHandPointer aria-hidden="true" className="size-4 motion-safe:animate-bounce [animation-duration:1.4s]" />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -542,12 +585,12 @@ const Gallery = ({ homeContent }) => {
           })}
         </div>
 
-        <div className="mb-7 flex flex-col justify-between gap-4 border-y border-gray-200 py-5 md:flex-row md:items-end">
+        <div ref={albumHeading} tabIndex={-1} className="mb-4 flex scroll-mt-28 flex-col justify-between gap-4 border-y border-gray-200 py-5 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.28em] text-green-700">
               {activeAlbum.label}
             </p>
-            <h2 className="mt-2 text-2xl font-black uppercase md:text-4xl">
+            <h2 className="mt-2 text-xl font-semibold md:text-2xl">
               {activeAlbum.title}
             </h2>
           </div>
@@ -556,12 +599,12 @@ const Gallery = ({ homeContent }) => {
           </p>
         </div>
 
-        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
+        <div className="columns-2 gap-2 sm:gap-4 lg:columns-3 xl:columns-4">
           {activeAlbum.images.map((image, index) => (
             <button
               key={image.id}
               onClick={() => openImage(index)}
-              className="group relative mb-4 block w-full break-inside-avoid overflow-hidden bg-gray-900 shadow-md ring-1 ring-black/5"
+              className="group relative mb-2 block w-full cursor-zoom-in break-inside-avoid overflow-hidden rounded-xl bg-gray-100 shadow-sm sm:mb-4 ring-1 ring-black/5"
             >
               <img
                 src={image.src}
@@ -569,11 +612,11 @@ const Gallery = ({ homeContent }) => {
                 loading="lazy"
                 decoding="async"
                 className={`w-full object-cover transition duration-500 group-hover:scale-105 ${
-                  index % 5 === 0 ? "h-80" : index % 3 === 0 ? "h-64" : "h-56"
+                  index % 5 === 0 ? "h-52 sm:h-80" : index % 3 === 0 ? "h-44 sm:h-64" : "h-36 sm:h-56"
                 }`}
               />
               <span className="absolute inset-0 bg-black/0 transition group-hover:bg-black/35" />
-              <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center bg-white text-gray-950 opacity-0 shadow-lg transition group-hover:opacity-100">
+              <span className="absolute bottom-2 right-2 flex size-8 items-center justify-center rounded-full bg-black/50 text-white transition sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
                 <FiMaximize2 />
               </span>
             </button>
@@ -582,38 +625,35 @@ const Gallery = ({ homeContent }) => {
       </section>
       )}
 
-      {selectedImage && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 px-4 py-6">
-          <button
-            onClick={closeImage}
-            aria-label="Close gallery preview"
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-gray-950"
-          >
-            <FiX size={20} />
+      {isGalleryPage && (
+        <dialog
+          ref={preview}
+          aria-label="Gallery preview"
+          onClose={() => { setSelectedIndex(null); setPreviewAlbum(null); }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") showPrevious();
+            if (event.key === "ArrowRight") showNext();
+          }}
+          className="m-auto h-dvh max-h-none w-full max-w-none bg-transparent text-white backdrop:bg-black/95 open:flex open:flex-col open:items-center open:justify-center"
+        >
+          <button onClick={closeImage} aria-label="Close gallery preview" className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/15 hover:bg-teal-700">
+            <FiX size={21} />
           </button>
-          <button
-            onClick={showPrevious}
-            aria-label="Previous image"
-            className="absolute left-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-gray-950 md:flex"
-          >
-            <FiArrowLeft size={21} />
-          </button>
-          <img
-            src={selectedImage.src}
-            alt={selectedImage.alt}
-            className="max-h-[84vh] max-w-full object-contain shadow-2xl"
-          />
-          <button
-            onClick={showNext}
-            aria-label="Next image"
-            className="absolute right-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-gray-950 md:flex"
-          >
-            <FiArrowRight size={21} />
-          </button>
-          <div className="absolute bottom-5 left-1/2 -translate-x-1/2 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-800">
-            {selectedIndex + 1} / {activeAlbum.images.length}
+          {selectedImage && (
+            <img src={selectedImage.src} alt={selectedImage.alt} className="max-h-[calc(100dvh-160px)] max-w-[96vw] object-contain" />
+          )}
+          <div className="absolute bottom-4 flex items-center gap-4">
+            <button onClick={showPrevious} aria-label="Previous image" className="grid size-11 place-items-center rounded-full bg-white/15 hover:bg-teal-700">
+              <FiArrowLeft size={21} />
+            </button>
+            <span aria-live="polite" className="min-w-20 text-center text-sm tabular-nums">
+              {selectedIndex + 1} / {previewAlbum?.images.length}
+            </span>
+            <button onClick={showNext} aria-label="Next image" className="grid size-11 place-items-center rounded-full bg-white/15 hover:bg-teal-700">
+              <FiArrowRight size={21} />
+            </button>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );
