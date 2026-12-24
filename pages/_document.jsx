@@ -1,4 +1,5 @@
 
+import { DEFAULT_SEO } from "../src/config/seoConfig";
 import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
@@ -24,9 +25,9 @@ export default function Document() {
         <meta name="format-detection" content="telephone=no" />
 
         {/* Favicons & Manifest */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+        <link rel="icon" type="image/png" href="/favicon.png" sizes="96x96" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
         <link rel="manifest" href="/site.webmanifest" />
 
         {/* Open Graph Fallbacks */}
@@ -64,33 +65,13 @@ export default function Document() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@graph": [
-                {
-                  "@type": ["Organization", "RealEstateAgent"],
-                  "@id": "https://northsouthgroup.com/#organization",
-                  "name": "North South Group",
-                  "alternateName": "নর্থ সাউথ গ্রুপ",
-                  "url": "https://northsouthgroup.com",
-                  "logo": "https://northsouthgroup.com/logo.png",
-                  "image": "https://northsouthgroup.com/og-banner.jpg",
-                  "description": "Premier real estate developer in Bangladesh specializing in planned residential and industrial townships.",
-                  "foundingDate": "2019",
-                  "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Dhaka",
-                    "addressCountry": "BD"
-                  },
-                  "sameAs": [
-                    "https://www.facebook.com/northsouthgroupbd",
-                    "https://x.com/nsgroupbd",
-                    "https://www.linkedin.com/in/northsouthgroupbd/",
-                    "https://www.youtube.com/channel/UCXFv3Z_4RYqThJIYSU8o85A"
-                  ]
-                },
+                DEFAULT_SEO.organizationSchema,
                 {
                   "@type": "WebSite",
                   "@id": "https://northsouthgroup.com/#website",
                   "url": "https://northsouthgroup.com",
-                  "name": "North South Group",
+                  "name": DEFAULT_SEO.siteName,
+                  "alternateName": DEFAULT_SEO.organizationSchema.alternateName,
                   "publisher": {
                     "@id": "https://northsouthgroup.com/#organization"
                   }

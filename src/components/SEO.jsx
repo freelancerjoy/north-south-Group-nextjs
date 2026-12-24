@@ -132,12 +132,8 @@ export default function SEO({ customTitle, customDescription, customKeywords, cu
       "name": pageTitle,
       "description": pageDesc,
       "url": canonicalUrl,
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": DEFAULT_SEO.siteName,
-        "url": siteUrl
-      },
-      "publisher": DEFAULT_SEO.organizationSchema
+      "isPartOf": { "@id": "https://northsouthgroup.com/#website" },
+      "publisher": { "@id": DEFAULT_SEO.organizationSchema["@id"] }
     };
 
     let schemaScript = document.getElementById("dynamic-seo-jsonld");
@@ -147,7 +143,7 @@ export default function SEO({ customTitle, customDescription, customKeywords, cu
       schemaScript.type = "application/ld+json";
       document.head.appendChild(schemaScript);
     }
-    schemaScript.textContent = JSON.stringify([DEFAULT_SEO.organizationSchema, breadcrumbList, pageSchema]);
+    schemaScript.textContent = JSON.stringify(pathname === "/" ? [breadcrumbList] : [breadcrumbList, pageSchema]);
   }, [pathname, customTitle, customDescription, customKeywords, customImage]);
 
   return null;
