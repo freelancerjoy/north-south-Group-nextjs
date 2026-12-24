@@ -8,7 +8,7 @@ import { ProjectSubmitOverlay } from "../projects/projectFormUi";
 import { appendOptimizedFile, appendOptimizedFiles } from "../../../utils/cloudinaryUpload";
 import { getYouTubeEmbedUrl } from "../../../components/VideoUtility";
 import VideoGalleryManager, { prepareVideoGalleryFormData } from "./VideoGalleryManager";
-import { defaultGreenCityVideos } from "../../bannerprojects/GreenCityVideoGallery";
+import { defaultGreenCityVideos } from "../../bannerprojects/cityVideos";
 
 const inp = "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition-all placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-100";
 const lbl = "mb-2 block text-sm font-semibold text-slate-700";

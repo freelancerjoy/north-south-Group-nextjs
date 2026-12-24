@@ -12,6 +12,7 @@ import { useGreenCityStore } from "../../store/greenCity/greenCityStore";
 import { API_BASE_URL } from "../../config/env";
 import { getBrochureProjectData } from "./projectBrochureContent";
 import ProjectShowcaseTemplate from "./ProjectShowcaseTemplate";
+import { cityVideos } from "./cityVideos";
 import GreenCityVideoGallery from "./GreenCityVideoGallery";
 import {
   greenCityShowcaseConfig,
@@ -110,6 +111,7 @@ const GreenCity = () => {
   }, [loadGreenCity]);
 
   const data = getBrochureProjectData("greenCity", getLatestCityEntry(greenCity));
+  const videos = cityVideos(data, "greenCityVideo");
 
   const overviewParagraphs = [
     data.overviewParagraph1,
@@ -141,15 +143,15 @@ const GreenCity = () => {
       projectName="নর্থ সাউথ গ্রিন সিটি"
       config={dynamicConfig}
       logoSrc={greenCityLogo}
-      videoSrc={data?.greenCityVideo || "https://res.cloudinary.com/dhchj00vt/video/upload/v1777280352/squareCity/j1y6ogs76gifnyqn8l6a.mp4"}
-      locationVideoSrc={data?.locationTourVideo || "/videos/projectVideo.mp4"}
+      videoSrc={videos.overview}
+      locationVideoSrc={videos.location}
       brochureImageSrc={data?.brochureImage?.url || greenCityBrochure}
       brochurePdfHref={brochurePdfHref}
       bookingPdfHref={bookingPdfHref}
       mapImageSrc={data?.mapImage?.url || greenCityMap}
       sectionImages={data?.sectionImages}
       galleryImages={galleryImages}
-      videoGallery={<GreenCityVideoGallery videos={data?.videoGallery} />}
+      videoGallery={<GreenCityVideoGallery videos={videos.gallery} />}
       overviewParagraphs={overviewParagraphs}
       specificationsParagraphs={specificationsParagraphs}
       plotIntroText={data.plotIntroText}

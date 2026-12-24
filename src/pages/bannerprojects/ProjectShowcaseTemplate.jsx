@@ -552,8 +552,8 @@ function ProjectShowcaseTemplate({
     ? "mb-2 block text-base font-semibold text-gray-800"
     : "mb-2 block text-base font-semibold text-white/90";
   const effectiveBrochurePdfHref = brochurePdfHref || bookingPdfHref;
-  const effectiveLocationVideo =
-    locationVideoSrc || videoSrc || "/videos/projectVideo.mp4";
+  const [failedTour, setFailedTour] = useState(null);
+  const effectiveLocationVideo = locationVideoSrc !== failedTour ? locationVideoSrc : "";
   const brochureButtonClass = `${primaryActionClass} animate-bounce shadow-[0_20px_50px_-25px_rgba(22,101,52,0.8)]`;
 
   const onPlayVideo = () => {
@@ -864,15 +864,7 @@ function ProjectShowcaseTemplate({
                         playsInline
                         preload="auto"
                         className="absolute inset-0 h-full w-full object-cover"
-                        onError={(e) => {
-                          if (
-                            e.target.src &&
-                            !e.target.src.includes("/videos/projectVideo.mp4")
-                          ) {
-                            e.target.src = "/videos/projectVideo.mp4";
-                            e.target.play().catch(() => {});
-                          }
-                        }}
+                        onError={() => setFailedTour(locationVideoSrc)}
                       />
                     )
                   ) : (

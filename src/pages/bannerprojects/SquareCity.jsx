@@ -13,6 +13,7 @@ import { useSquareCityStore } from "../../store/squareCity/squareCityStore";
 import { API_BASE_URL } from "../../config/env";
 import { getBrochureProjectData } from "./projectBrochureContent";
 import ProjectShowcaseTemplate from "./ProjectShowcaseTemplate";
+import { cityVideos } from "./cityVideos";
 import GreenCityVideoGallery from "./GreenCityVideoGallery";
 import {
   industrialCityIconRegistry,
@@ -111,6 +112,7 @@ const SquareCity = () => {
   }, [loadSquareCity]);
 
   const data = getBrochureProjectData("squareCity", getLatestCityEntry(squareCity));
+  const videos = cityVideos(data, "squareCityVideo");
 
   const overviewParagraphs = [
     data.overviewParagraph1,
@@ -142,25 +144,24 @@ const SquareCity = () => {
       projectName="নর্থ সাউথ স্কয়ার সিটি"
       config={dynamicConfig}
       logoSrc={squareCityLogo}
-      videoSrc={data?.squareCityVideo || ""}
-      locationVideoSrc={data?.locationTourVideo || "/videos/projectVideo.mp4"}
+      videoSrc={videos.overview}
+      locationVideoSrc={videos.location}
       brochureImageSrc={data?.brochureImage?.url || squareCityBrochure}
       brochurePdfHref={brochurePdfHref}
       bookingPdfHref={bookingPdfHref}
       mapImageSrc={data?.mapImage?.url || squareCityMap}
       sectionImages={data?.sectionImages}
       galleryImages={galleryImages}
-      videoGallery={
+      videoGallery={videos.gallery.length > 0 && (
         <GreenCityVideoGallery
-          videos={data?.videoGallery}
+          videos={videos.gallery}
           projectLabel="স্কয়ার সিটি"
           eyebrow="Square City Films"
           title="ভিডিওতে দেখুন স্কয়ার সিটি"
           intro="এক নজরে আমাদের প্রকল্প। পছন্দের ভিডিও বেছে নিন, আরও কাছ থেকে দেখুন স্কয়ার সিটি।"
           sectionId="square-city-videos"
-          defaultVideosEnabled={true}
         />
-      }
+      )}
       overviewParagraphs={overviewParagraphs}
       specificationsParagraphs={specificationsParagraphs}
       plotIntroText={data.plotIntroText}

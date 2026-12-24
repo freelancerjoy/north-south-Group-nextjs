@@ -38,7 +38,8 @@ import { industrialCityIconRegistry } from "../../bannerprojects/projectShowcase
 import { appendOptimizedFile, appendOptimizedFiles, uploadSingleAsset } from "../../../utils/cloudinaryUpload";
 import { getYouTubeEmbedUrl } from "../../../components/VideoUtility";
 import ProjectShowcaseTemplate from "../../bannerprojects/ProjectShowcaseTemplate";
-import GreenCityVideoGallery, { defaultGreenCityVideos } from "../../bannerprojects/GreenCityVideoGallery";
+import { cityVideos } from "../../bannerprojects/cityVideos";
+import GreenCityVideoGallery from "../../bannerprojects/GreenCityVideoGallery";
 import VideoGalleryManager, { prepareVideoGalleryFormData } from "./VideoGalleryManager";
 
 import greenCityLogo from "../../../assets/images/greenCity.png";
@@ -308,7 +309,7 @@ const ProjectCityUpdateForm = ({
   const [locationVideo, setLocationVideo] = useState(null);
   const [locationVideoUrl, setLocationVideoUrl] = useState("");
   const [locationVideoPreview, setLocationVideoPreview] = useState(null);
-  const [videoGallery, setVideoGallery] = useState(defaultGreenCityVideos);
+  const [videoGallery, setVideoGallery] = useState([]);
   const [brochureImage, setBrochureImage] = useState(null);
   const [brochurePreview, setBrochurePreview] = useState(null);
   const [brochurePdf, setBrochurePdf] = useState(null);
@@ -384,26 +385,18 @@ const ProjectCityUpdateForm = ({
     nextForm.rulesRegulationText = item.rulesRegulationText || "";
     setForm(nextForm);
 
-    setVideoPreview(item[videoField] || null);
-    setVideoUrl(item[videoField] || "");
-    setLocationVideoPreview(item.locationTourVideo || null);
-    setLocationVideoUrl(item.locationTourVideo || "");
-    const hasExistingVideos =
-      Array.isArray(item.videoGallery) &&
-      item.videoGallery.length > 0 &&
-      item.videoGallery.some((v) => v?.url || v?.preview || v?.public_id);
-
-    setVideoGallery(
-      hasExistingVideos
-        ? item.videoGallery.map((videoItem, index) => ({
-            label: videoItem.label || `ভিডিও ${String(index + 1).padStart(2, "0")}`,
-            url: videoItem.url || "",
-            preview: videoItem.url || "",
-            public_id: videoItem.public_id || "",
-            file: null,
-          }))
-        : defaultGreenCityVideos
-    );
+    const videos = cityVideos(item, videoField);
+    setVideoPreview(videos.overview || null);
+    setVideoUrl(videos.overview);
+    setLocationVideoPreview(videos.location || null);
+    setLocationVideoUrl(videos.location);
+    setVideoGallery(videos.gallery.map((videoItem, index) => ({
+      label: videoItem.label || `ভিডিও ${String(index + 1).padStart(2, "0")}`,
+      url: videoItem.url || "",
+      preview: videoItem.url || videoItem.preview || "",
+      public_id: videoItem.public_id || "",
+      file: null,
+    })));
     setBrochurePreview(item.brochureImage?.url || null);
     setBrochurePdfLabel(item.brochurePdf?.url ? "Current brochure PDF is saved" : "");
     setBookingPdfLabel(item.bookingPdf?.url ? "Current booking PDF is saved" : "");
@@ -1742,17 +1735,12 @@ const ProjectCityUpdateForm = ({
                     galleryImages={effectiveGallery}
                     videoGallery={
                       <GreenCityVideoGallery
-                        videos={
-                          videoGallery?.length
-                            ? videoGallery
-                            : defaultGreenCityVideos
-                        }
+                        videos={videoGallery}
                         projectLabel={projectName}
                         eyebrow={`${projectName} Films`}
                         title={`ভিডিওতে দেখুন ${projectName}`}
                         intro="এক নজরে আমাদের প্রকল্প। পছন্দের ভিডিও বেছে নিন, আরও কাছ থেকে দেখুন।"
                         sectionId="project-videos"
-                        defaultVideosEnabled={true}
                       />
                     }
                     overviewParagraphs={effectiveOverview}

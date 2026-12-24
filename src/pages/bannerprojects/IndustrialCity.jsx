@@ -13,6 +13,7 @@ import { useIndustrialCityStore } from "../../store/industrialCity/industrialCit
 import { API_BASE_URL } from "../../config/env";
 import { getBrochureProjectData } from "./projectBrochureContent";
 import ProjectShowcaseTemplate from "./ProjectShowcaseTemplate";
+import { cityVideos } from "./cityVideos";
 import GreenCityVideoGallery from "./GreenCityVideoGallery";
 import {
   industrialCityIconRegistry,
@@ -120,6 +121,7 @@ const IndustrialCity = () => {
   }, [loadIndustrialCity]);
 
   const data = getBrochureProjectData("industrialCity", getLatestCityEntry(industrialCity));
+  const videos = cityVideos(data, "industrialCityVideo");
 
   const overviewParagraphs = [
     data.overviewParagraph1,
@@ -151,25 +153,24 @@ const IndustrialCity = () => {
       projectName="নর্থ সাউথ ইন্ডাস্ট্রিয়াল সিটি"
       config={dynamicConfig}
       logoSrc={industrialCityLogo}
-      videoSrc={data?.industrialCityVideo || ""}
-      locationVideoSrc={data?.locationTourVideo || "/videos/projectVideo.mp4"}
+      videoSrc={videos.overview}
+      locationVideoSrc={videos.location}
       brochureImageSrc={data?.brochureImage?.url || squareCityBrochure}
       brochurePdfHref={brochurePdfHref}
       bookingPdfHref={bookingPdfHref}
       mapImageSrc={data?.mapImage?.url || industrialCityMap}
       sectionImages={data?.sectionImages}
       galleryImages={galleryImages}
-      videoGallery={
+      videoGallery={videos.gallery.length > 0 && (
         <GreenCityVideoGallery
-          videos={data?.videoGallery}
+          videos={videos.gallery}
           projectLabel="ইন্ডাস্ট্রিয়াল সিটি"
           eyebrow="Industrial City Films"
           title="ভিডিওতে দেখুন ইন্ডাস্ট্রিয়াল সিটি"
           intro="এক নজরে আমাদের প্রকল্প। পছন্দের ভিডিও বেছে নিন, আরও কাছ থেকে দেখুন ইন্ডাস্ট্রিয়াল সিটি।"
           sectionId="industrial-city-videos"
-          defaultVideosEnabled={true}
         />
-      }
+      )}
       overviewParagraphs={overviewParagraphs}
       specificationsParagraphs={specificationsParagraphs}
       plotIntroText={data.plotIntroText}

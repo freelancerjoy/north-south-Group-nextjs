@@ -2,15 +2,6 @@ import { useMemo, useState } from "react";
 import { FiArrowUpRight, FiPlay, FiVideo } from "react-icons/fi";
 import { getYouTubeEmbedUrl } from "../../components/VideoUtility";
 
-export const defaultGreenCityVideos = [
-  { id: "kobE1ZGqrLc", label: "ভিডিও ০১", url: "https://www.youtube.com/watch?v=kobE1ZGqrLc", preview: "https://www.youtube.com/watch?v=kobE1ZGqrLc", public_id: "", file: null },
-  { id: "egArrSojupM", label: "ভিডিও ০২", url: "https://www.youtube.com/watch?v=egArrSojupM", preview: "https://www.youtube.com/watch?v=egArrSojupM", public_id: "", file: null },
-  { id: "erghpZwcNGI", label: "ভিডিও ০৩", url: "https://www.youtube.com/watch?v=erghpZwcNGI", preview: "https://www.youtube.com/watch?v=erghpZwcNGI", public_id: "", file: null },
-  { id: "h105yN0Ehig", label: "ভিডিও ০৪", url: "https://www.youtube.com/watch?v=h105yN0Ehig", preview: "https://www.youtube.com/watch?v=h105yN0Ehig", public_id: "", file: null },
-];
-
-const defaultVideos = defaultGreenCityVideos;
-
 const getYouTubeId = (url = "") => {
   if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return url;
   const embedUrl = getYouTubeEmbedUrl(url);
@@ -38,12 +29,8 @@ export default function GreenCityVideoGallery({
   title = "ভিডিওতে দেখুন গ্রিন সিটি",
   intro = "এক নজরে আমাদের প্রকল্প। পছন্দের ভিডিও বেছে নিন, আরও কাছ থেকে দেখুন গ্রিন সিটি।",
   sectionId = "project-videos",
-  defaultVideosEnabled = true,
 }) {
-  const galleryVideos = useMemo(() => {
-    const dynamicVideos = normalizeVideos(videos);
-    return dynamicVideos.length || !defaultVideosEnabled ? dynamicVideos : normalizeVideos(defaultVideos);
-  }, [videos, defaultVideosEnabled]);
+  const galleryVideos = useMemo(() => normalizeVideos(videos), [videos]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const activeVideo = galleryVideos[Math.min(activeIndex, galleryVideos.length - 1)];

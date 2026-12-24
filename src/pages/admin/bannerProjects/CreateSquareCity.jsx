@@ -8,7 +8,6 @@ import { ProjectSubmitOverlay } from "../projects/projectFormUi";
 import { appendOptimizedFile, appendOptimizedFiles } from "../../../utils/cloudinaryUpload";
 import { getYouTubeEmbedUrl } from "../../../components/VideoUtility";
 import VideoGalleryManager, { prepareVideoGalleryFormData } from "./VideoGalleryManager";
-import { defaultGreenCityVideos } from "../../bannerprojects/GreenCityVideoGallery";
 
 const inp = "w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-sm transition-all placeholder:text-slate-400 focus:border-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-100";
 const lbl = "mb-2 block text-sm font-semibold text-slate-700";
@@ -23,7 +22,7 @@ const CreateSquareCity = () => {
   const [video, setVideo] = useState(null);
   const [videoUrl, setVideoUrl] = useState("");
   const [videoPreview, setVideoPreview] = useState(null);
-  const [videoGallery, setVideoGallery] = useState(defaultGreenCityVideos);
+  const [videoGallery, setVideoGallery] = useState([]);
   const [brochureImage, setBrochureImage] = useState(null);
   const [brochurePreview, setBrochurePreview] = useState(null);
   const [galleryFiles, setGalleryFiles] = useState([]);
